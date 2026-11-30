@@ -1,0 +1,239 @@
+/* Bracha Baranes – Golden Launch. Everything is scoped to .bracha-golden. */
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body.elementor-page{background:#fff7eb}
+.bracha-golden{--cream:#fff7eb;--pink:#fce0e8;--magenta:#c31970;--magenta-d:#a60c55;--plum:#59124d;--gold:#c89438;--ink:#43173f;--shadow:0 12px 36px rgba(104,37,75,.12);
+  direction:rtl;text-align:right;font-family:'Heebo','Assistant',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;overflow-x:clip;position:relative;
+  --padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--gap:0px;--row-gap:0px;--column-gap:0px}
+.bracha-golden *{box-sizing:border-box}
+.bracha-golden .e-con,.bracha-golden .e-con-inner{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--gap:0px;--row-gap:0px;--column-gap:0px}
+.bracha-golden .elementor-widget{margin:0!important}
+.bracha-golden .elementor-widget-container{margin:0;padding:0}
+.bracha-golden img{max-width:100%;height:auto;display:block}
+.bracha-golden a{text-decoration:none}
+.bracha-golden p{margin:0}
+.bracha-golden :focus-visible{outline:3px solid #9f1260;outline-offset:3px;border-radius:8px}
+.bracha-golden .g-main,.bracha-golden .g-footer{display:block!important}
+.bracha-golden .g-wrap{width:100%!important;max-width:1200px;margin-inline:auto;padding-inline:24px!important}
+.bracha-golden section,.bracha-golden .g-hero,.bracha-golden .g-skills,.bracha-golden .g-about,.bracha-golden .g-programs,.bracha-golden .g-launch,.bracha-golden .g-testi,.bracha-golden .g-final{position:relative}
+
+/* ---------- headings: one family, plum, centred unless marked ---------- */
+html body .bracha-golden .elementor-widget-heading .elementor-heading-title{font-family:'Heebo',sans-serif!important;font-weight:800!important;letter-spacing:0;line-height:1.2;margin:0;padding:0}
+html body .bracha-golden .g-h2 .elementor-heading-title{font-size:clamp(26px,3.2vw,42px)!important;color:var(--plum)!important;text-align:center!important}
+html body .bracha-golden .g-h2-start .elementor-heading-title{text-align:right!important}
+html body .bracha-golden .g-card-t .elementor-heading-title,html body .bracha-golden .g-skill-t .elementor-heading-title,html body .bracha-golden .g-cred-t .elementor-heading-title,html body .bracha-golden .g-prod-t .elementor-heading-title{color:var(--plum)!important;font-weight:700!important}
+.bracha-golden .g-h2{padding-bottom:clamp(18px,3vw,34px)}
+
+/* ---------- buttons ---------- */
+html body .bracha-golden .g-btn .elementor-button,html body .bracha-golden .g-top-cta .elementor-button{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:12px 28px;border-radius:999px;
+  background:linear-gradient(180deg,#d4287c,#a60c55)!important;color:#fff!important;font:700 17px/1.2 'Heebo',sans-serif;letter-spacing:0;border:1px solid #b41665;box-shadow:0 7px 20px rgba(166,12,85,.25);transition:transform .2s ease-out,box-shadow .2s ease-out}
+html body .bracha-golden .g-btn .elementor-button:active,html body .bracha-golden .g-top-cta .elementor-button:active{transform:scale(.97)}
+html body .bracha-golden .g-btn-ghost .elementor-button{background:rgba(255,255,255,.8)!important;color:var(--magenta-d)!important;border:2px solid var(--magenta)}
+html body .bracha-golden .g-btn-sm .elementor-button{min-height:44px;padding:8px 20px;font-size:14.5px}
+html body .bracha-golden .g-top-cta .elementor-button{min-height:44px;padding:8px 22px;font-size:15px}
+html body .bracha-golden .g-link-btn .elementor-button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:8px 22px;border-radius:999px;background:rgba(255,255,255,.7)!important;color:var(--magenta-d)!important;border:1px solid rgba(195,25,112,.45);font:700 14.5px 'Heebo',sans-serif;letter-spacing:0}
+@media (hover:hover) and (pointer:fine){
+ html body .bracha-golden .g-btn .elementor-button:hover,html body .bracha-golden .g-top-cta .elementor-button:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(166,12,85,.32)}
+ html body .bracha-golden .g-link-btn .elementor-button:hover{background:#fff!important}
+ .bracha-golden .g-card:hover,.bracha-golden .g-skill:hover,.bracha-golden .g-quote:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(104,37,75,.18)}
+}
+.bracha-golden .g-btn .elementor-button-content-wrapper,.bracha-golden .g-top-cta .elementor-button-content-wrapper,.bracha-golden .g-link-btn .elementor-button-content-wrapper{display:inline-flex;align-items:center;gap:.55rem}
+.bracha-golden .elementor-button-icon svg{width:1.05em;height:1.05em;fill:currentColor}
+
+/* ---------- glass cards ---------- */
+.bracha-golden .g-card,.bracha-golden .g-skill,.bracha-golden .g-cred,.bracha-golden .g-quote{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,240,231,.62));border:1px solid rgba(214,163,70,.5);border-radius:24px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:transform .25s ease-out,box-shadow .25s ease-out}
+
+/* ---------- floating pill header ---------- */
+.bracha-golden .g-header{position:fixed!important;top:12px;left:50%;right:auto;transform:translateX(-50%);z-index:80;width:min(94%,1200px)!important;min-height:66px;padding:8px 22px!important;flex-direction:row!important;
+  align-items:center!important;justify-content:space-between!important;gap:16px;border:1px solid rgba(214,163,70,.6);border-radius:999px;background:rgba(255,248,242,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.bracha-golden .g-logo{flex:0 0 auto;width:auto!important}.bracha-golden .g-logo img{height:56px;width:auto;max-width:none}
+.bracha-golden .g-nav-w{flex:1 1 auto;position:static!important}.bracha-golden .g-nav-w .elementor-widget-container{position:static}
+.bracha-golden .g-menu{display:flex;gap:4px;justify-content:center;align-items:center}
+.bracha-golden .g-menu a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:999px;font-weight:600;font-size:16px;color:var(--plum);transition:background-color .2s ease,color .2s ease}
+.bracha-golden .g-menu a.active{background:linear-gradient(180deg,#d4287c,#a60c55);color:#fff}
+@media (hover:hover) and (pointer:fine){.bracha-golden .g-menu a:not(.active):hover{background:rgba(195,25,112,.1);color:var(--magenta-d)}}
+.bracha-golden .g-burger{display:none;width:46px;height:46px;border:1px solid rgba(214,163,70,.6);border-radius:50%;background:#fff;cursor:pointer;place-content:center;gap:5px;padding:0}
+.bracha-golden .g-burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--magenta);transition:transform .2s ease-out,opacity .2s}
+.bracha-golden .g-header.open .g-burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.bracha-golden .g-header.open .g-burger span:nth-child(2){opacity:0}
+.bracha-golden .g-header.open .g-burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.bracha-golden .g-header.scrolled{background:rgba(255,248,242,.94)}
+
+/* ---------- hero ---------- */
+.bracha-golden .g-hero{overflow:hidden;padding:132px 0 70px!important;min-height:700px}
+.bracha-golden .g-hero-in{display:grid!important;grid-template-columns:.8fr 1.35fr .8fr;align-items:end;gap:14px;width:100%;max-width:1240px;margin:0 auto;padding-inline:24px!important}
+.bracha-golden .g-hero-visual{position:relative;align-self:end}
+.bracha-golden .g-portrait img{width:100%;max-height:600px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent);filter:drop-shadow(0 18px 24px rgba(89,18,77,.16))}
+.bracha-golden .g-hero-copy{align-items:center;text-align:center;gap:14px;align-self:center;padding-bottom:20px}
+.bracha-golden .g-ribbon{width:min(320px,100%);min-height:88px;align-items:center;justify-content:center;background:url(__RIBBON__) center/100% 100% no-repeat;padding:6px 60px 14px!important}
+html body .bracha-golden .g-name .elementor-heading-title{font-size:clamp(22px,2.4vw,32px)!important;color:#fff!important;text-align:center!important;text-shadow:0 2px 6px rgba(80,0,40,.45)}
+.bracha-golden .g-hl{background:url(__HL__) center/100% 100% no-repeat;padding:.1em 1.1em .2em!important;align-items:center}
+html body .bracha-golden .g-h1 .elementor-heading-title{font-size:clamp(40px,5vw,72px)!important;white-space:nowrap;line-height:1.12!important;color:var(--magenta)!important;text-align:center!important}
+.bracha-golden .g-sub p{font-size:clamp(17px,1.7vw,24px);font-weight:500;color:var(--plum);text-align:center}
+.bracha-golden .g-divider img{width:38px;height:auto;margin:0 auto}
+.bracha-golden .g-lead p{font-size:clamp(15px,1.4vw,19px);color:#6a2c5d;text-align:center}
+.bracha-golden .g-hero-props{align-self:end;position:relative}
+.bracha-golden .g-props img{width:100%;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 52%,transparent 74%);mask-image:radial-gradient(ellipse at 50% 50%,#000 52%,transparent 74%)}
+.bracha-golden .g-heart,.bracha-golden .g-sparkle{position:absolute!important;pointer-events:none;width:auto!important}
+.bracha-golden .g-heart img,.bracha-golden .g-sparkle img{width:100%;height:auto}
+.bracha-golden .g-heart-a{top:6%;left:-4%;width:58px!important}
+.bracha-golden .g-hero>.g-heart-b{top:150px;right:6%;width:54px!important;opacity:.85}
+.bracha-golden .g-sparkle-a{top:200px;left:34%;width:34px!important;opacity:.9}
+
+/* ---------- skills ---------- */
+.bracha-golden .g-skills{padding:40px 0 54px!important}
+.bracha-golden .g-skills-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bracha-golden .g-skill{align-items:center;text-align:center;gap:10px;padding:22px 12px!important}
+.bracha-golden .g-skill-ic img{width:46px;height:46px;margin:0 auto}
+html body .bracha-golden .g-skill-t .elementor-heading-title{font-size:15.5px!important;line-height:1.3!important;text-align:center!important}
+
+/* ---------- about + credentials ---------- */
+.bracha-golden .g-about{padding:clamp(44px,6vw,84px) 0!important}
+.bracha-golden .g-about-grid{display:grid!important;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
+.bracha-golden .g-about-photo{border-radius:36px;overflow:hidden;border:3px solid #e2b765;box-shadow:var(--shadow);background:#fff;max-width:420px;width:100%;margin-inline:auto}
+.bracha-golden .g-about-img img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 8%}
+.bracha-golden .g-about-text{gap:12px}
+.bracha-golden .g-p p{font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#5a2750;text-align:right}
+.bracha-golden .g-creds{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(24px,4vw,44px)}
+.bracha-golden .g-cred{align-items:center;text-align:center;gap:8px;padding:18px 12px!important}
+.bracha-golden .g-cred-ic img{width:40px;height:40px;margin:0 auto}
+html body .bracha-golden .g-cred-t .elementor-heading-title{font-size:15px!important;line-height:1.35!important;text-align:center!important}
+
+/* ---------- programs + guides ---------- */
+.bracha-golden .g-programs{padding:clamp(44px,6vw,84px) 0!important}
+.bracha-golden .g-prog-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bracha-golden .g-prog{align-items:center;text-align:center;gap:10px;padding:26px 22px!important}
+.bracha-golden .g-prog-badge{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff,#fde5ee);border:1px solid rgba(214,163,70,.55);align-items:center;justify-content:center;margin-bottom:4px}
+.bracha-golden .g-prog-ic img{width:42px;height:42px}
+html body .bracha-golden .g-prog .g-card-t .elementor-heading-title{font-size:21px!important;text-align:center!important}
+.bracha-golden .g-card-p p{font-size:15.5px;line-height:1.55;color:#5a2750;text-align:inherit}
+.bracha-golden .g-prog .g-card-p p{text-align:center}
+.bracha-golden .g-guides{margin-top:clamp(40px,6vw,80px)}
+.bracha-golden .g-sub2 p{text-align:center;font-size:clamp(15px,1.5vw,19px);color:#6a2c5d;max-width:680px;margin:0 auto clamp(18px,3vw,30px)}
+html body .bracha-golden .g-h2-2 .elementor-heading-title{margin-bottom:6px}
+.bracha-golden .g-guide-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.bracha-golden .g-guide{flex-direction:column!important;align-items:stretch;gap:16px;padding:18px!important}
+.bracha-golden .g-guide-cover img{width:74%;margin:0 auto;border-radius:14px;box-shadow:0 10px 20px -10px rgba(89,18,77,.5)}
+.bracha-golden .g-guide-body{align-items:flex-start;gap:8px;flex:1;justify-content:space-between}
+.bracha-golden .g-tag p{display:inline-block;font:700 11.5px Heebo,sans-serif;color:var(--magenta-d);background:#fff;border:1px solid rgba(195,25,112,.25);border-radius:99px;padding:2px 11px}
+html body .bracha-golden .g-guide .g-card-t .elementor-heading-title{font-size:18px!important;text-align:right!important}
+.bracha-golden .g-guide .g-card-p p{text-align:right}
+
+/* ---------- Golden Launch ---------- */
+.bracha-golden .g-launch{padding:clamp(40px,6vw,84px) 0!important}
+.bracha-golden .g-launch-panel{position:relative;border:2px solid #d8ad5a;border-radius:40px;background:linear-gradient(135deg,#fff9e6,#fce1e7);padding:clamp(22px,4vw,48px)!important;box-shadow:var(--shadow),inset 0 0 0 6px rgba(255,255,255,.55)}
+.bracha-golden .g-launch-cta-w{align-items:center;margin-top:clamp(16px,2.5vw,28px)}
+.bracha-golden .g-launch-grid{display:grid!important;grid-template-columns:.85fr 1.25fr;gap:clamp(20px,3vw,40px);align-items:center}
+.bracha-golden .g-sparkle-b{top:-6px;right:2%;width:40px!important;opacity:.95}
+.bracha-golden .g-launch-main{align-items:center;text-align:center;gap:16px;position:relative}
+html body .bracha-golden .g-gold .elementor-heading-title{font-size:clamp(34px,5.2vw,68px)!important;letter-spacing:.02em;direction:ltr;text-align:center!important;background:linear-gradient(180deg,#f2c35f,#b57a20 55%,#e8bf62);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 2px rgba(120,70,10,.25))}
+.bracha-golden .g-ribbon-big{position:relative;width:100%;max-width:560px;min-height:clamp(120px,15vw,170px);align-items:center;justify-content:center;padding:18px clamp(60px,9vw,120px) 24px!important}
+html body .bracha-golden .g-ribbon-t .elementor-heading-title{font-size:clamp(20px,2.6vw,36px)!important;color:#fff!important;text-align:center!important;text-shadow:0 2px 6px rgba(80,0,40,.5);line-height:1.2!important}
+.bracha-golden .g-bow{position:absolute!important;top:-40px;right:-34px;width:clamp(86px,11vw,150px)!important;z-index:2;pointer-events:none}
+.bracha-golden .g-gift{position:absolute!important;left:-30px;top:auto;bottom:3%;width:clamp(90px,12vw,170px)!important;z-index:2;pointer-events:none}
+.bracha-golden .g-launch-intro p{font-size:clamp(16px,1.5vw,20px);color:#5a2750;text-align:center;max-width:560px;background:rgba(255,255,255,.55);border-radius:22px;padding:14px 20px}
+.bracha-golden .g-offer{background:linear-gradient(100deg,#fbe3a3,#f6c86a);border-radius:18px;padding:10px 22px!important}
+html body .bracha-golden .g-offer-t .elementor-heading-title{font-size:clamp(16px,1.8vw,22px)!important;color:var(--plum)!important;text-align:center!important}
+.bracha-golden .g-launch-side{gap:14px}
+.bracha-golden .g-prod-list{gap:9px}
+.bracha-golden .g-prod{flex-direction:row!important;align-items:center;gap:12px;min-height:48px;padding:6px 16px!important;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(214,163,70,.55);box-shadow:0 4px 12px rgba(104,37,75,.08)}
+.bracha-golden .g-prod-ic img{width:28px;height:28px}
+html body .bracha-golden .g-prod-t .elementor-heading-title{font-size:16px!important;text-align:right!important}
+.bracha-golden .g-launch-img img{width:min(260px,72%);margin:0 auto}
+
+/* ---------- testimonials ---------- */
+.bracha-golden .g-testi{padding:clamp(40px,6vw,84px) 0!important}
+.bracha-golden .g-q-grid{display:flex!important;flex-flow:row wrap!important;justify-content:center;gap:18px;align-items:flex-start}
+.bracha-golden .g-q-grid>.g-quote{flex:0 1 calc((100% - 36px)/3);min-width:0}
+.bracha-golden .g-quote{position:relative;gap:10px;padding:36px 20px 16px!important}
+.bracha-golden .g-quote::before{content:"\201D";position:absolute;top:8px;right:18px;left:auto;bottom:auto;width:auto;height:auto;pointer-events:none;font:800 54px/1 Heebo,sans-serif;color:var(--magenta);opacity:.8}
+.bracha-golden .g-q-text{position:relative;max-height:11.2em;overflow:hidden}
+.bracha-golden .g-q-text p{margin:0 0 .5em;font-size:15.5px;line-height:1.6;color:#4d2146;text-align:right}
+.bracha-golden .g-q-text.long:not(.open)::after{content:"";pointer-events:none;position:absolute;left:0;right:0;bottom:0;height:3.2em;background:linear-gradient(transparent,#fff7f0)}
+.bracha-golden .g-q-text.open{max-height:none}
+.bracha-golden .g-q-more{position:relative;z-index:2;align-self:flex-start;background:none;border:0;padding:6px 0;min-height:44px;color:var(--magenta-d);font:700 14.5px Heebo,sans-serif;letter-spacing:0;cursor:pointer;text-decoration:underline;touch-action:manipulation}
+.bracha-golden .g-q-by p{margin:0;font-weight:700;font-size:14.5px;color:var(--plum);border-top:1px solid rgba(214,163,70,.45);padding-top:10px;text-align:right}
+
+/* ---------- closing CTA + footer ---------- */
+.bracha-golden .g-final{padding:clamp(40px,6vw,84px) 0 clamp(60px,8vw,110px)!important}
+.bracha-golden .g-final-in{align-items:center;text-align:center;gap:18px}
+.bracha-golden .g-final-art img{width:130px;margin:0 auto}
+html body .bracha-golden .g-final-h .elementor-heading-title{max-width:780px;margin-inline:auto;line-height:1.3!important}
+.bracha-golden .g-final-btns{justify-content:center;flex-wrap:wrap;gap:14px}
+.bracha-golden .g-footer{background:#fff;padding:18px 20px!important;text-align:center;border-top:1px solid rgba(214,163,70,.4);align-items:center;gap:2px}
+.bracha-golden .g-foot-p p{font-size:14px;color:#6a2c5d;text-align:center;margin:2px 0}
+.bracha-golden .g-credit a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--magenta-d);font-weight:700}
+
+/* ---------- tablet ---------- */
+@media(max-width:1023px){
+ .bracha-golden .g-hero-in{grid-template-columns:1fr 1.25fr}
+ .bracha-golden .g-hero-props{display:none}
+ .bracha-golden .g-menu{gap:0}.bracha-golden .g-menu a{padding:6px 10px;font-size:15px}
+ .bracha-golden .g-top-cta{display:none}
+ .bracha-golden .g-skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bracha-golden .g-creds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bracha-golden .g-prog-grid{grid-template-columns:1fr 1fr}
+ .bracha-golden .g-q-grid>.g-quote{flex-basis:calc((100% - 18px)/2)}
+ .bracha-golden .g-launch-grid{grid-template-columns:1fr}
+ .bracha-golden .g-launch-main{order:-1}
+}
+/* ---------- mobile + hamburger menu ---------- */
+@media(max-width:900px){
+ .bracha-golden .g-header{top:8px;min-height:60px;padding:6px 14px 6px 12px!important}
+ .bracha-golden .g-logo img{height:44px}
+ .bracha-golden .g-nav-w{flex:0 0 auto}
+ .bracha-golden .g-burger{display:grid}
+ .bracha-golden .g-menu{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border:1px solid rgba(214,163,70,.55);border-radius:26px;background:rgba(255,250,245,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+ .bracha-golden .g-header.open .g-menu{display:flex}
+ .bracha-golden .g-menu a{justify-content:flex-start;padding:10px 18px;font-size:17px}
+}
+@media(max-width:767px){
+ .bracha-golden .g-wrap{padding-inline:16px!important}
+ .bracha-golden .g-hero{padding:96px 0 64px!important;min-height:0}
+ .bracha-golden .g-hero-in{grid-template-columns:.98fr 1.02fr;gap:2px;align-items:end;padding-inline:12px!important}
+ .bracha-golden .g-hero-props{display:none}
+ .bracha-golden .g-hero-copy{z-index:2;gap:8px;padding-bottom:0}
+ .bracha-golden .g-ribbon{min-height:54px;padding:3px 34px 9px!important;width:min(188px,100%)}
+ html body .bracha-golden .g-name .elementor-heading-title{font-size:18px!important}
+ html body .bracha-golden .g-h1 .elementor-heading-title{font-size:min(7vw,32px)!important}
+ .bracha-golden .g-hl{padding:.05em .5em .15em!important}
+ .bracha-golden .g-sub p{font-size:14.5px}
+ .bracha-golden .g-lead p{font-size:13.5px}
+ .bracha-golden .g-hero-cta{margin-top:4px}
+ html body .bracha-golden .g-btn .elementor-button{font-size:15px;padding:11px 18px;white-space:normal;max-width:100%}
+ html body .bracha-golden .g-hero-cta .elementor-button{font-size:13.5px;padding:10px 14px;text-align:center}
+ .bracha-golden .g-heart-a{left:auto;right:-2%;top:2%;width:38px!important}
+ .bracha-golden .g-hero>.g-heart-b{top:96px;right:auto;left:4%;width:34px!important}
+ .bracha-golden .g-sparkle-a{display:none}
+ .bracha-golden .g-skills{padding:28px 0 36px!important}
+ .bracha-golden .g-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .bracha-golden .g-skill{padding:16px 8px!important}
+ .bracha-golden .g-about-grid{grid-template-columns:1fr}
+ .bracha-golden .g-about-photo{max-width:320px}
+ .bracha-golden .g-creds{gap:10px}
+ .bracha-golden .g-prog-grid{grid-template-columns:1fr}
+ .bracha-golden .g-prog{padding:20px 16px!important}
+ .bracha-golden .g-guide{flex-direction:row!important;align-items:center;gap:14px;padding:12px!important}
+ .bracha-golden .g-guide-cover{flex:0 0 100px;width:100px!important}.bracha-golden .g-guide-cover img{width:100px}
+ .bracha-golden .g-guide-body{justify-content:center}
+ html body .bracha-golden .g-guide .g-card-t .elementor-heading-title{font-size:16px!important}
+ .bracha-golden .g-guide .g-card-p p{font-size:13.5px}
+ .bracha-golden .g-guide-grid{grid-template-columns:1fr}
+ .bracha-golden .g-launch-panel{border-radius:26px}
+ .bracha-golden .g-bow{top:-26px;right:-12px;width:84px!important}
+ .bracha-golden .g-gift{display:none}
+ .bracha-golden .g-launch-img{display:none}
+ .bracha-golden .g-prod{padding:4px 12px!important;min-height:46px}
+ html body .bracha-golden .g-prod-t .elementor-heading-title{font-size:15px!important}
+ .bracha-golden .g-q-grid>.g-quote{flex-basis:100%}
+ .bracha-golden .g-final-btns{flex-direction:column;align-items:stretch;width:100%}
+ .bracha-golden .g-final-btns .elementor-widget{width:100%}
+ .bracha-golden .g-final-btns .elementor-button{width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .bracha-golden *{transition:none!important}
+ .bracha-golden .elementor-invisible{visibility:visible!important}
+ .bracha-golden .animated{animation:none!important}
+}

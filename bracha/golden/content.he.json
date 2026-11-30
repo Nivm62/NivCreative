@@ -1,0 +1,116 @@
+{
+  "brand": "ברכה ברנס",
+  "tagline": "אשת חינוך ומנטורית לגיל הרך",
+  "url": "https://nivcreative.com/bracha/",
+  "whatsapp": "https://wa.link/2qo7tw",
+  "instagram": "https://www.instagram.com/brachabaranes/",
+  "hero": {
+    "title": "הכנה לכיתה א׳",
+    "subtitle": "ליווי אישי, חווייתי ומקצועי לילדים ולהורים",
+    "body": "כדי להעניק לילדכם התחלה בטוחה, עצמאית ומלאת ביטחון.",
+    "cta": "להכיר את התוכניות שלי"
+  },
+  "credentials": [
+    "בעלת תואר ראשון ושני בחינוך",
+    "זוכת תואר ‘מורת המאה’ מטעם משרד החינוך",
+    "מנהלת גן חובה מעל 20 שנה",
+    "ליוויתי מאות ילדים במעבר מהגן לכיתה א׳"
+  ],
+  "skills": [
+    {
+      "text": "מודעות לצלילי השפה וראשית הקריאה",
+      "icon": "heart"
+    },
+    {
+      "text": "היכרות עם אותיות וצלילים",
+      "icon": "book"
+    },
+    {
+      "text": "זיהוי מספרים, מנייה וחשיבה מתמטית",
+      "icon": "numbers"
+    },
+    {
+      "text": "מוטוריקה עדינה ומיומנויות כתיבה",
+      "icon": "pencil"
+    },
+    {
+      "text": "פיתוח קשב וריכוז",
+      "icon": "brain"
+    },
+    {
+      "text": "ביטחון עצמי ותחושת מסוגלות",
+      "icon": "star"
+    }
+  ],
+  "programs": [
+    {
+      "title": "הכנה מיטבית לכיתה א׳",
+      "text": "פיתוח מיומנויות רגשיות, חברתיות ולימודיות, עצמאות וביטחון עצמי.",
+      "icon": "graduation"
+    },
+    {
+      "title": "ליווי אישי ורכישת קריאה",
+      "text": "שיטת לימוד ייחודית לילדים שטרם רכשו את מיומנות הקריאה – בכל גיל.",
+      "icon": "book"
+    },
+    {
+      "title": "מוצרים וערכות למידה",
+      "text": "כלים חינוכיים ללמידה משמעותית וחווייתית, להורים ולצוותי חינוך.",
+      "icon": "cards"
+    }
+  ],
+  "launch": {
+    "heading": "GOLDEN LAUNCH",
+    "title": "השקת הזהב – חגיגת מחירים מיוחדת!",
+    "intro": "קולקציית המוצרים החינוכיים שלי נולדה מתוך אהבה לילדים, ניסיון רב שנים ותשוקה ללמידה משמעותית וחווייתית.",
+    "products": [
+      {
+        "name": "ערכות אותיות עם תומכי זיכרון",
+        "icon": "letters",
+        "illustration": "alphabet-number-blocks",
+        "price": null
+      },
+      {
+        "name": "סיפורים מקוריים לכל אות",
+        "icon": "book",
+        "illustration": "open-book-and-pens",
+        "price": null
+      },
+      {
+        "name": "כרטיסיות מספרים",
+        "icon": "numbers",
+        "illustration": "alphabet-number-blocks",
+        "price": null
+      },
+      {
+        "name": "פלקטים מעוצבים",
+        "icon": "poster",
+        "illustration": null,
+        "price": null
+      },
+      {
+        "name": "פאזלים חינוכיים",
+        "icon": "puzzle",
+        "illustration": "learning-puzzle",
+        "price": null
+      },
+      {
+        "name": "חוברות דיגיטליות",
+        "icon": "laptop",
+        "illustration": null,
+        "price": null
+      },
+      {
+        "name": "משחקי למידה ייחודיים",
+        "icon": "game",
+        "illustration": "pastel-flashcards",
+        "price": null
+      }
+    ],
+    "offer": "מחירי השקה מיוחדים ולזמן מוגבל",
+    "active": false,
+    "note": "יש לאמת מול ברכה את תאריכי ההשקה, הזמינות והמחירים לפני פרסום המבצע."
+  },
+  "testimonials": [],
+  "final_cta": "בואו נעניק לילדכם התחלה מיטבית, בטוחה ומלאת ביטחון לכיתה א׳"
+}
