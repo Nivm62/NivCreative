@@ -3,7 +3,7 @@
 import json, os, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(H, 'kit-assets')
 out_p = os.path.join(H, 'assets.json'); out = json.load(open(out_p)) if os.path.exists(out_p) else {}
-ALT = {'photos/bracha-cutout.webp': 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', 'decorations/brand-logo.webp': 'לוגו ברכה ברנס – מנטורית לגיל הרך'}
+ALT = {'photos/bracha-cutout-opt.webp': 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', 'photos/bracha-about-opt.webp': 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', 'photos/bracha-cutout.webp': 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', 'decorations/brand-logo.webp': 'לוגו ברכה ברנס – מנטורית לגיל הרך'}
 CT = {'.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg'}
 for root, _, files in os.walk(A):
     for f in sorted(files):

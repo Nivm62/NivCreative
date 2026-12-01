@@ -72,7 +72,7 @@ hero_copy = BOX([
     P(C['hero']['body'], 'g-lead'),
     BTN(C['hero']['cta'], '#programs', 'g-btn g-hero-cta', ext=False, icon='fas fa-chevron-left', icon_align='row'),
 ], 'g-hero-copy')
-hero_portrait = BOX([IMG('photos/bracha-cutout.webp', 'g-portrait', 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', deco=False),
+hero_portrait = BOX([IMG('photos/bracha-cutout-opt.webp', 'g-portrait', 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', deco=False),
                      IMG('decorations/gold-heart.svg', 'g-heart g-heart-a')], 'g-hero-visual')
 hero_props = BOX([IMG('photos/books-and-pencils.webp', 'g-props')], 'g-hero-props')
 hero = BOX([BOX([hero_portrait, hero_copy, hero_props], 'g-hero-in', 'row'),
@@ -96,7 +96,7 @@ about_text = BOX([
     P('אני מתמחה בהכנה מיטבית לכיתה א׳, תוך פיתוח מסוגלות, ביטחון עצמי ומיומנויות רגשיות, חברתיות ולימודיות.', 'g-p'),
     P('בנוסף, אני מתמחה בשיטת לימוד ייחודית לרכישת הקריאה, המיועדת לילדים שטרם רכשו את מיומנות הקריאה – בכל גיל.', 'g-p'),
 ], 'g-about-text')
-about_photo = ANIM(BOX([IMG('photos/bracha-original.jpg', 'g-about-img', 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', deco=False)], 'g-about-photo'))
+about_photo = ANIM(BOX([IMG('photos/bracha-about-opt.webp', 'g-about-img', 'ברכה ברנס, אשת חינוך ומנטורית לגיל הרך', deco=False)], 'g-about-photo'))
 about = BOX([BOX([BOX([about_photo, ANIM(about_text)], 'g-about-grid', 'row'), creds], 'g-wrap')], 'g-about', eid='about',
             bg=BG(None, None, '#fdeef1'))
 
