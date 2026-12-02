@@ -1,0 +1,74 @@
+{
+  "heading": "קולקציית האותיות שלי",
+  "subtitle": "השקת הזהב • למידה חווייתית ומוצלחת!",
+  "price_label": "מחיר השקה",
+  "currency": "ILS",
+  "contact_phone": "053-5264180",
+  "whatsapp": "https://wa.me/972535264180",
+  "payment": "לתשלום באמצעות ביט באותו מספר",
+  "terms": [
+    "לאחר התשלום שלחו אישור תשלום ופרטים למשלוח",
+    "המחירים אינם כוללים משלוח",
+    "קבלה תישלח לאחר קבלת התשלום"
+  ],
+  "promotion_source": "מחירי השקה לשבוע בלבד!",
+  "promotion_verified": false,
+  "products": [
+    {
+      "id": "alphabet-poster",
+      "title": "פלקט אותיות יחודי",
+      "description": "שמשונית איכותית | 70×50 ס״מ",
+      "launch_price_ils": 99,
+      "image": "assets/products/alphabet-poster.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: פלקט אותיות יחודי. האם מחיר ההשקה 99 ₪ עדיין בתוקף?"
+    },
+    {
+      "id": "letter-stories",
+      "title": "לכל אות יש סיפור",
+      "description": "27 סיפורים חווייתיים",
+      "launch_price_ils": 129,
+      "image": "assets/products/letter-stories.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: לכל אות יש סיפור. האם מחיר ההשקה 129 ₪ עדיין בתוקף?"
+    },
+    {
+      "id": "vowels-kit",
+      "title": "ערכת התנועות",
+      "description": "המחשת צורת הפה",
+      "launch_price_ils": 89,
+      "image": "assets/products/vowels-kit.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: ערכת התנועות. האם מחיר ההשקה 89 ₪ עדיין בתוקף?"
+    },
+    {
+      "id": "alphabet-puzzle",
+      "title": "פאזל אותיות",
+      "description": "עם תומכי זיכרון",
+      "launch_price_ils": 89,
+      "image": "assets/products/alphabet-puzzle.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: פאזל אותיות. האם מחיר ההשקה 89 ₪ עדיין בתוקף?"
+    },
+    {
+      "id": "memory-cards",
+      "title": "כרטיסיות עם תומכי זיכרון",
+      "description": "ערכה ללמידת האותיות",
+      "launch_price_ils": 69,
+      "image": "assets/products/memory-cards.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: כרטיסיות עם תומכי זיכרון. האם מחיר ההשקה 69 ₪ עדיין בתוקף?"
+    },
+    {
+      "id": "small-letter-cards",
+      "title": "כרטיסיות אותיות קטנות",
+      "description": "כולל קופסה",
+      "launch_price_ils": 69,
+      "image": "assets/products/small-letter-cards.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: כרטיסיות אותיות קטנות. האם מחיר ההשקה 69 ₪ עדיין בתוקף?"
+    },
+    {
+      "id": "letter-wheels",
+      "title": "ערכת גלגלי אותיות",
+      "description": "6 גלגלים לתרגול התנועות",
+      "launch_price_ils": 99,
+      "image": "assets/products/letter-wheels.png",
+      "whatsapp_message": "שלום ברכה, אשמח לקבל פרטים ולהזמין את המוצר: ערכת גלגלי אותיות. האם מחיר ההשקה 99 ₪ עדיין בתוקף?"
+    }
+  ]
+}
