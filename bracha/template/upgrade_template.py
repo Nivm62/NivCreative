@@ -115,9 +115,10 @@ def qcard(t):
     body = ''.join('<p>%s</p>' % _h.escape(x) for x in t['text'])
     txt = {"id": rid(), "elType": "widget", "widgetType": "text-editor", "isInner": False, "elements": [], "settings": {"editor": body, "_css_classes": "b-quote-text"}}
     by = {"id": rid(), "elType": "widget", "widgetType": "text-editor", "isInner": False, "elements": [], "settings": {"editor": '<p>' + _h.escape(t['by']) + '</p>', "_css_classes": "b-quote-by"}}
-    c = box([txt, by], 'b-quote-card', 10); c['settings'].update(animation='fadeInUp', animation_duration='slow'); return c
+    return box([txt, by], 'b-quote-card', 10)
 TESTI = json.load(open(os.path.join(HERE, 'testimonials.json'), encoding='utf-8'))
-rv['elements'] = [title, box([qcard(t) for t in TESTI], 'b-quote-grid', 14)]
+slider = box([box([qcard(t) for t in TESTI], 'b-quote-grid', 14)], 'b-slider', 0); slider['settings'].update(animation='fadeInUp', animation_duration='slow')
+rv['elements'] = [title, slider]
 # contact + footer
 ct = find('b-contact')[0]; ct['settings'].update(bg('wave14', None)); ct['settings'].update({"background_image_mobile": {"url": url('s_final'), "id": M['s_final'][0], "size": ""},
     "background_position_mobile": "bottom center", "background_repeat_mobile": "no-repeat", "background_size_mobile": "initial", "background_bg_width_mobile": {"unit": "%", "size": 100, "sizes": []}, "background_color": "#fdf4ed"})
@@ -360,6 +361,22 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
  .bracha-landing .b-guide-cover{flex:none;width:100%!important}.bracha-landing .b-guide-cover img{width:78%;margin:0 auto;border-radius:14px}
  .bracha-landing .b-guide-title .elementor-heading-title{font-size:19px!important}.bracha-landing .b-guide-desc,.bracha-landing .b-guide-desc p{font-size:15px}
  .bracha-landing .b-guide-body{flex:1;align-items:flex-start;justify-content:space-between}.bracha-landing .b-guide-btn{margin-top:auto}}
+/* testimonials slider */
+html body .bracha-landing .b-slider{max-width:760px;width:100%;margin-inline:auto}
+html body .bracha-landing .b-quote-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:none!important;margin:0!important;align-items:start}
+html body .bracha-landing .b-quote-grid>.b-quote-card{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease-out,visibility 0s linear .5s}
+html body .bracha-landing .b-quote-grid>.b-quote-card.is-active{opacity:1;visibility:visible;transition:opacity .5s ease-out}
+html body .bracha-landing .b-quote-grid:not(.is-ready)>.b-quote-card:first-child{opacity:1;visibility:visible}
+.bracha-landing .b-slider-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.bracha-landing .b-slider-btn{width:44px;height:44px;border-radius:50%;border:1px solid #e6d3c4;background:#fff;color:#102B51;cursor:pointer;display:grid;place-items:center;padding:0;touch-action:manipulation;transition:background-color .2s ease,transform .2s ease}
+.bracha-landing .b-slider-btn:active{transform:scale(.94)}
+.bracha-landing .b-slider-btn svg{width:20px;height:20px}
+.bracha-landing .b-slider-dots{display:flex;align-items:center;gap:0}
+.bracha-landing .b-slider-dot{width:28px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.bracha-landing .b-slider-dot::before{content:"";width:10px;height:10px;border-radius:50%;background:#d9c3b4;transition:background-color .25s ease,width .25s ease}
+.bracha-landing .b-slider-dot[aria-current="true"]::before{background:#079B96;width:26px;border-radius:6px}
+@media (hover:hover) and (pointer:fine){.bracha-landing .b-slider-btn:hover{background:#eaf8f3}}
+@media (prefers-reduced-motion:reduce){html body .bracha-landing .b-quote-grid>.b-quote-card,html body .bracha-landing .b-quote-grid>.b-quote-card.is-active{transition:none}}
 /* uniform headings: one font, one colour, one weight (decorative brush labels excluded) */
 html body .bracha-landing .elementor-widget-heading h1.elementor-heading-title.elementor-heading-title.elementor-heading-title,html body .bracha-landing .elementor-widget-heading h2.elementor-heading-title.elementor-heading-title.elementor-heading-title,html body .bracha-landing .elementor-widget-heading h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-family:'Heebo',sans-serif!important;color:#102B51!important;font-weight:700!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bracha-landing .elementor-invisible{visibility:visible!important}.bracha-landing .animated{animation:none!important}.bracha-landing .b-value-card,.bracha-landing .b-service-card{transition:none}}
@@ -370,8 +387,43 @@ var t=c.querySelector('.elementor-heading-title');c.setAttribute('tabindex','0')
 function tg(){var o=c.classList.toggle('open');c.setAttribute('aria-expanded',o);}
 c.addEventListener('click',function(e){if(window.innerWidth<768)tg();});
 c.addEventListener('keydown',function(e){if(window.innerWidth<768&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg();}});});});</script>'''
+SLIDER_JS = '''<script>(function(){
+function init(){
+ var grid=document.querySelector('.bracha-landing .b-quote-grid');if(!grid||grid.dataset.sl)return;grid.dataset.sl='1';
+ var cards=[].slice.call(grid.children).filter(function(c){return c.classList.contains('b-quote-card');});var n=cards.length;if(n<2)return;
+ var box=grid.closest('.b-slider')||grid.parentNode;
+ box.setAttribute('role','region');box.setAttribute('aria-roledescription','carousel');box.setAttribute('aria-label','המלצות הורים');
+ var i=0,timer=null,paused=false,rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+ var ctl=document.createElement('div');ctl.className='b-slider-ctl';
+ var ch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"/></svg>';
+ var next=document.createElement('button');next.type='button';next.className='b-slider-btn';next.setAttribute('aria-label','ההמלצה הבאה');next.innerHTML=ch.replace('%s','M15 6l-6 6 6 6');
+ var prev=document.createElement('button');prev.type='button';prev.className='b-slider-btn';prev.setAttribute('aria-label','ההמלצה הקודמת');prev.innerHTML=ch.replace('%s','M9 6l6 6-6 6');
+ var dots=document.createElement('div');dots.className='b-slider-dots';
+ var ds=cards.map(function(c,k){var d=document.createElement('button');d.type='button';d.className='b-slider-dot';d.setAttribute('aria-label','המלצה '+(k+1)+' מתוך '+n);d.addEventListener('click',function(){go(k,true);});dots.appendChild(d);return d;});
+ /* RTL: first in DOM = right side. prev on the right, next on the left */
+ ctl.appendChild(prev);ctl.appendChild(dots);ctl.appendChild(next);box.appendChild(ctl);
+ var live=document.createElement('div');live.setAttribute('aria-live','off');live.className='sr-only';live.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';box.appendChild(live);
+ cards.forEach(function(c,k){c.setAttribute('role','group');c.setAttribute('aria-roledescription','slide');c.setAttribute('aria-label',(k+1)+' מתוך '+n);});
+ function show(k){i=(k+n)%n;cards.forEach(function(c,j){var on=j===i;c.classList.toggle('is-active',on);c.setAttribute('aria-hidden',on?'false':'true');if('inert' in c)c.inert=!on;ds[j].setAttribute('aria-current',on?'true':'false');});}
+ function stop(){if(timer){clearInterval(timer);timer=null;}}
+ function expanded(){return !!box.querySelector('.b-quote-text.open');}
+ function start(){stop();if(rm.matches||document.hidden)return;timer=setInterval(function(){if(paused||expanded())return;show(i+1);},5000);}
+ function go(k,user){show(k);if(user)start();}
+ prev.addEventListener('click',function(){go(i-1,true);});next.addEventListener('click',function(){go(i+1,true);});
+ box.addEventListener('mouseenter',function(){paused=true;});box.addEventListener('mouseleave',function(){paused=false;});
+ box.addEventListener('focusin',function(){paused=true;});box.addEventListener('focusout',function(){paused=false;});
+ box.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i+1,true);}else if(e.key==='ArrowRight'){go(i-1,true);}});
+ var x0=null;box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;paused=true;},{passive:true});
+ box.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45){go(dx<0?i+1:i-1,true);}}x0=null;setTimeout(function(){paused=false;},4000);},{passive:true});
+ document.addEventListener('visibilitychange',start);
+ if(rm.addEventListener)rm.addEventListener('change',start);
+ grid.classList.add('is-ready');show(0);start();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>'''
 holder = find('b-style-holder')[0]
 holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": JS}, "elements": []})
+holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": SLIDER_JS}, "elements": []})
 holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": CSS}, "elements": []})
 d['content'] = [root]
 json.dump(d, open(os.path.join(HERE, 'bracha_template_upgraded.json'), 'w', encoding='utf-8'), ensure_ascii=False)
