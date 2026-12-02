@@ -1,6 +1,6 @@
 # העתקת דף ברכה אל bracha.unitor.co.il
 
-מקור: https://nivcreative.com/bracha/ (עמוד 3691). יעד: האתר הסופי, **טיוטה** (עמוד 45, תבנית Elementor Canvas, slug `bracha`).
+מקור: https://nivcreative.com/bracha/ (עמוד 3691). יעד: האתר הסופי (עמוד 45, תבנית Elementor Canvas, slug `bracha`). **פורסם ב-2026-12-02 והוגדר כעמוד הבית** (הגדרות > קריאה: `show_on_front=page`, `page_on_front=45`; לפני כן: `posts`/`0`). `/bracha/` מפנה ל-`/`.
 
 ```
 python3 build_new.py          # בונה data/new_elementor_data.json בלבד
@@ -32,4 +32,4 @@ python3 build_new.py --push   # בונה ושומר לטיוטה (עמוד 45) �
 ## לא הועתק / ידני
 - שפת האתר היא `en_US` (`<html lang="en-US">`): מומלץ להגדיר עברית בהגדרות > כללי.
 - אין תוסף SEO באתר החדש, ולכן כותרת/תיאור/תמונת שיתוף/noindex לא הועברו.
-- פרסום והגדרת עמוד הבית – טרם בוצעו.
+- כותרת האתר (`<title>`) היא `Bracha` (שם האתר); לא שונתה.
