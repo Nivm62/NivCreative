@@ -100,7 +100,8 @@ def find_main(e):
     if 'b-main' in cls(e): parent = e
 walk(root, find_main)
 assert parent is not None
-gi = [i for i, e in enumerate(parent['elements']) if 'b-guides' in cls(e)][0]
+anchor = 'b-guides' if any('b-guides' in cls(e) for e in parent['elements']) else 'b-services'
+gi = [i for i, e in enumerate(parent['elements']) if anchor in cls(e)][0]
 parent['elements'].insert(gi + 1, section)
 holder = [e for e in root['elements'] if 'b-style-holder' in cls(e)][0]
 holder['elements'].append(assets_w)

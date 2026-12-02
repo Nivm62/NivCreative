@@ -180,7 +180,8 @@ main = {"id": rid(), "elType": "container", "isInner": True, "settings": {"paddi
 ai = [i for i, e in enumerate(main['elements']) if 'b-achievements' in cls_of(e).split()][0]
 main['elements'].insert(ai + 1, focus)
 si = [i for i, e in enumerate(main['elements']) if 'b-services' in cls_of(e).split()][0]
-main['elements'].insert(si + 1, guides)
+# guides block ("הידע המקצועי שלי – עכשיו גם אצלכם בבית") removed from the page at the owner's request; kept in guides.json / code for reuse
+# main['elements'].insert(si + 1, guides)
 root['elements'] = kids[:idx] + [main, footer]
 
 # --- override CSS (scoped, appended as a second style widget in the style holder)
