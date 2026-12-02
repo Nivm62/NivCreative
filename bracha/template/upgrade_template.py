@@ -442,10 +442,10 @@ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button:active{
  .bracha-landing .bracha-golden-header.open .gh-burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
  .bracha-landing .bracha-golden-header.open .gh-burger span:nth-child(2){opacity:0}
  .bracha-landing .bracha-golden-header.open .gh-burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
- html body .bracha-landing .bracha-golden-header .gh-logo{grid-column:2;justify-self:center;padding:0 14px!important;border-left:1px solid #D7A33C}
- html body .bracha-landing .bracha-golden-header .b-logo-img img{width:min(92px,24vw)!important}
- .bracha-landing .bracha-golden-header .gh-wa{grid-column:3;justify-self:end;margin-left:clamp(14px,6vw,30px)!important}
- html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button{min-height:42px;padding:8px 16px;font-size:14px;gap:.4rem;box-shadow:0 5px 14px rgba(165,8,80,.26)}
+ html body .bracha-landing .bracha-golden-header .gh-logo{grid-column:2;justify-self:center;padding:0 20px!important;border-left:1px solid #D7A33C}
+ html body .bracha-landing .bracha-golden-header .b-logo-img img{width:min(84px,22vw)!important}
+ .bracha-landing .bracha-golden-header .gh-wa{grid-column:3;justify-self:end;margin-left:clamp(14px,6vw,30px)!important;margin-right:8px!important}
+ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button{min-height:42px;padding:8px 15px;font-size:14px;gap:.4rem;box-shadow:0 5px 14px rgba(165,8,80,.26)}
  /* dropdown */
  .bracha-landing .bracha-golden-header .gh-nav-w{position:absolute!important;top:calc(100% + 10px);left:0;right:0;grid-column:auto;justify-self:stretch;z-index:5}
  .bracha-landing .bracha-golden-header .gh-menu{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border:1px solid #D7A33C;border-radius:28px;background:rgba(255,248,240,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(137,37,82,.18);
@@ -456,8 +456,8 @@ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button:active{
 @media(max-width:380px){
  html body .bracha-landing .b-header.bracha-golden-header{padding:0 10px!important}
  html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button{padding:8px 12px;font-size:13px}
- html body .bracha-landing .bracha-golden-header .b-logo-img img{width:min(82px,23vw)!important}
- html body .bracha-landing .bracha-golden-header .gh-logo{padding:0 8px!important}
+ html body .bracha-landing .bracha-golden-header .b-logo-img img{width:min(74px,22vw)!important}
+ html body .bracha-landing .bracha-golden-header .gh-logo{padding:0 10px!important}
  .bracha-landing .bracha-golden-header .gh-burger{width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){html body .bracha-landing .b-header.bracha-golden-header{animation:none}.bracha-landing .bracha-golden-header .gh-menu,.bracha-landing .bracha-golden-header .gh-burger span{transition:none}}
