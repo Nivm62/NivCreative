@@ -65,6 +65,23 @@ menu = [c for c in find('b-header')[0]['elements'] if c.get('widgetType') == 'ht
 
 menu['settings']['html'] = menu['settings']['html'].replace('<a href="#reviews">', '<a href="#guides">חוברות ומדריכים</a><a href="#reviews">',1)
 
+# --- elegant golden floating header (bracha-golden-header): ribbon + logo + burger + nav + WhatsApp, all separate editable elements
+CORNER = {"id": 4067, "url": U + "bracha-gold-corner.webp"}
+NAVL = [('בית', '#top'), ('עליי', '#about'), ('תוכניות ומוצרים', '#services'), ('המלצות', '#reviews'), ('צור קשר', '#contact')]
+hdr = find('b-header')[0]
+hdr['settings']['css_classes'] = 'b-header bracha-golden-header'
+corner_w = {"id": rid(), "elType": "widget", "widgetType": "image", "isInner": False, "elements": [], "settings": {"image": {"url": CORNER['url'], "id": CORNER['id'], "size": "", "alt": ""}, "image_size": "full", "_css_classes": "gh-corner", "_attributes": "aria-hidden|true"}}
+ribbon_clip = box([corner_w], 'gh-clip', 0)
+hl['settings']['css_classes'] = 'b-header-logo gh-logo'
+hl['elements'][0]['settings']['link'] = {"url": "#top", "is_external": "", "nofollow": ""}
+burger_w = {"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "elements": [], "settings": {"_css_classes": "gh-burger-w",
+   "html": '<button class="gh-burger" type="button" aria-expanded="false" aria-controls="gh-menu" aria-label="פתיחת תפריט"><span></span><span></span><span></span></button>'}}
+nav_w = {"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "elements": [], "settings": {"_css_classes": "gh-nav-w",
+   "html": '<nav class="gh-menu" id="gh-menu" aria-label="תפריט ראשי">' + ''.join('<a href="%s">%s</a>' % (h, t) for t, h in NAVL) + '</nav>'}}
+wa_w = {"id": rid(), "elType": "widget", "widgetType": "button", "isInner": False, "elements": [], "settings": {"text": "צור קשר", "link": {"url": "https://wa.link/2qo7tw", "is_external": "on", "nofollow": "on"},
+   "_css_classes": "gh-wa", "selected_icon": {"value": "fab fa-whatsapp", "library": "fa-brands"}, "icon_align": "row"}}
+hdr['elements'] = [ribbon_clip, hl, burger_w, nav_w, wa_w]
+
 # --- hero
 hero = find('b-hero')[0]; hero['settings'].update(bg('sky', 'nhero')); hero['settings']['_element_id'] = 'top'
 hero['elements'].append(img('wave12', 'b-hero-wave'))
@@ -377,6 +394,73 @@ html body .bracha-landing .b-quote-grid:not(.is-ready)>.b-quote-card:first-child
 .bracha-landing .b-slider-dot[aria-current="true"]::before{background:#079B96;width:26px;border-radius:6px}
 @media (hover:hover) and (pointer:fine){.bracha-landing .b-slider-btn:hover{background:#eaf8f3}}
 @media (prefers-reduced-motion:reduce){html body .bracha-landing .b-quote-grid>.b-quote-card,html body .bracha-landing .b-quote-grid>.b-quote-card.is-active{transition:none}}
+/* ===== golden floating header ===== */
+html{scroll-padding-top:112px}
+html body .bracha-landing .b-header.bracha-golden-header{position:fixed!important;top:16px!important;left:50%!important;right:auto!important;transform:translateX(-50%);z-index:90;width:92%!important;max-width:1440px;height:92px!important;min-height:0;margin:0!important;padding:0 28px 0 64px!important;
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center!important;justify-items:stretch;column-gap:18px;border:1px solid #D7A33C!important;border-radius:999px;
+ background:linear-gradient(105deg,rgba(255,248,240,.9),rgba(251,233,237,.88))!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(137,37,82,.13)!important;
+ animation:ghIn .6s cubic-bezier(.23,1,.32,1) both;transition:background-color .3s ease,box-shadow .3s ease,top .3s ease}
+html body .bracha-landing .b-header.bracha-golden-header.scrolled{background:linear-gradient(105deg,rgba(255,248,240,.97),rgba(251,233,237,.96))!important;box-shadow:0 10px 32px rgba(137,37,82,.18)!important;height:92px!important;padding-top:0!important}
+@keyframes ghIn{from{opacity:0;transform:translateX(-50%) translateY(-14px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+body.admin-bar .bracha-landing .b-header.bracha-golden-header{top:calc(16px + 32px)!important}
+@media(max-width:782px){body.admin-bar .bracha-landing .b-header.bracha-golden-header{top:calc(12px + 46px)!important}}
+.bracha-landing .bracha-golden-header .gh-clip{position:absolute!important;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.bracha-landing .bracha-golden-header .gh-corner{position:absolute!important;top:0;left:0;right:auto;width:190px!important;pointer-events:none;margin:0!important}
+.bracha-landing .bracha-golden-header .gh-corner img{width:190px;height:auto;max-width:none;display:block}
+.bracha-landing .bracha-golden-header>*:not(.gh-clip){position:relative;z-index:1}
+/* logo + separator */
+html body .bracha-landing .bracha-golden-header .gh-logo{grid-column:1;grid-row:1;width:auto!important;margin:0!important;padding:0 22px 0 22px!important;border-left:1px solid #D7A33C;align-self:center;justify-self:start}
+.bracha-landing .bracha-golden-header .gh-logo .b-logo-img,.bracha-landing .bracha-golden-header .gh-logo .elementor-widget-container{width:auto!important}
+html body .bracha-landing .bracha-golden-header .b-logo-img img{width:106px!important;height:auto!important;max-width:none}
+/* nav (desktop inline) */
+.bracha-landing .bracha-golden-header .gh-nav-w{grid-column:2;grid-row:1;justify-self:center}
+.bracha-landing .bracha-golden-header .gh-menu{display:flex;align-items:center;gap:6px}
+.bracha-landing .bracha-golden-header .gh-menu a{display:inline-flex;align-items:center;min-height:44px;padding:6px 20px;border-radius:999px;font:600 17px/1.2 Heebo,sans-serif;letter-spacing:0;color:#59123F;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.bracha-landing .bracha-golden-header .gh-menu a.active,.bracha-landing .bracha-golden-header .gh-menu a[aria-current="true"]{background:#FCE0E7;color:#A50850}
+@media (hover:hover) and (pointer:fine){.bracha-landing .bracha-golden-header .gh-menu a:not(.active):hover{background:rgba(194,24,104,.09);color:#A50850}}
+.bracha-landing .bracha-golden-header .gh-burger-w{display:none}
+/* WhatsApp button */
+.bracha-landing .bracha-golden-header .gh-wa{grid-column:3;grid-row:1;justify-self:end}
+html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:10px 30px;border-radius:999px;background:linear-gradient(180deg,#C21868,#A50850)!important;color:#fff!important;
+ font:700 18px/1.1 Heebo,sans-serif;letter-spacing:0;white-space:nowrap;border:1px solid #A50850;box-shadow:0 7px 18px rgba(165,8,80,.28);transition:transform .2s ease-out,box-shadow .2s ease-out}
+html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button:active{transform:scale(.97)}
+.bracha-landing .bracha-golden-header .gh-wa .elementor-button-content-wrapper{display:inline-flex;align-items:center;gap:.5rem}
+.bracha-landing .bracha-golden-header .gh-wa .elementor-button-icon svg{width:1.25em;height:1.25em;fill:#fff}
+@media (hover:hover) and (pointer:fine){html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(165,8,80,.34)}}
+.bracha-landing .bracha-golden-header :focus-visible{outline:3px solid #A50850;outline-offset:3px;border-radius:12px}
+/* hero below the fixed header on desktop */
+@media(min-width:1024px){.bracha-landing .b-hero{padding-top:128px!important}}
+/* tablet + mobile layout: burger | logo | WhatsApp */
+@media(max-width:1023px){
+ html body .bracha-landing .b-header.bracha-golden-header{top:12px!important;width:calc(100% - 24px)!important;height:80px!important;padding:0 14px!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px;border-radius:50px}
+ html body .bracha-landing .b-header.bracha-golden-header.scrolled{height:80px!important}
+ .bracha-landing .bracha-golden-header .gh-corner,.bracha-landing .bracha-golden-header .gh-corner img{width:104px!important}
+ .bracha-landing .bracha-golden-header .gh-burger-w{display:block;grid-column:1;grid-row:1;justify-self:start}
+ .bracha-landing .bracha-golden-header .gh-burger{display:grid;place-content:center;gap:5px;width:44px;height:44px;border:0;border-radius:50%;background:#FCE0E7;cursor:pointer;padding:0;touch-action:manipulation;transition:background-color .2s ease,transform .2s ease}
+ .bracha-landing .bracha-golden-header .gh-burger:active{transform:scale(.94)}
+ .bracha-landing .bracha-golden-header .gh-burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:#A50850;transition:transform .25s cubic-bezier(.23,1,.32,1),opacity .15s ease}
+ .bracha-landing .bracha-golden-header.open .gh-burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+ .bracha-landing .bracha-golden-header.open .gh-burger span:nth-child(2){opacity:0}
+ .bracha-landing .bracha-golden-header.open .gh-burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+ html body .bracha-landing .bracha-golden-header .gh-logo{grid-column:2;justify-self:center;padding:0 14px!important;border-left:1px solid #D7A33C}
+ html body .bracha-landing .bracha-golden-header .b-logo-img img{width:min(92px,24vw)!important}
+ .bracha-landing .bracha-golden-header .gh-wa{grid-column:3;justify-self:end;margin-left:clamp(14px,6vw,30px)!important}
+ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button{min-height:42px;padding:8px 16px;font-size:14px;gap:.4rem;box-shadow:0 5px 14px rgba(165,8,80,.26)}
+ /* dropdown */
+ .bracha-landing .bracha-golden-header .gh-nav-w{position:absolute!important;top:calc(100% + 10px);left:0;right:0;grid-column:auto;justify-self:stretch;z-index:5}
+ .bracha-landing .bracha-golden-header .gh-menu{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border:1px solid #D7A33C;border-radius:28px;background:rgba(255,248,240,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(137,37,82,.18);
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .22s ease-out,transform .22s ease-out,visibility 0s linear .22s}
+ .bracha-landing .bracha-golden-header.open .gh-menu{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease-out,transform .22s ease-out}
+ .bracha-landing .bracha-golden-header .gh-menu a{justify-content:flex-start;padding:10px 20px;font-size:18px}
+}
+@media(max-width:380px){
+ html body .bracha-landing .b-header.bracha-golden-header{padding:0 10px!important}
+ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button{padding:8px 12px;font-size:13px}
+ html body .bracha-landing .bracha-golden-header .b-logo-img img{width:min(82px,23vw)!important}
+ html body .bracha-landing .bracha-golden-header .gh-logo{padding:0 8px!important}
+ .bracha-landing .bracha-golden-header .gh-burger{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){html body .bracha-landing .b-header.bracha-golden-header{animation:none}.bracha-landing .bracha-golden-header .gh-menu,.bracha-landing .bracha-golden-header .gh-burger span{transition:none}}
 /* uniform headings: one font, one colour, one weight (decorative brush labels excluded) */
 html body .bracha-landing .elementor-widget-heading h1.elementor-heading-title.elementor-heading-title.elementor-heading-title,html body .bracha-landing .elementor-widget-heading h2.elementor-heading-title.elementor-heading-title.elementor-heading-title,html body .bracha-landing .elementor-widget-heading h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-family:'Heebo',sans-serif!important;color:#102B51!important;font-weight:700!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bracha-landing .elementor-invisible{visibility:visible!important}.bracha-landing .animated{animation:none!important}.bracha-landing .b-value-card,.bracha-landing .b-service-card{transition:none}}
@@ -421,9 +505,28 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>'''
+GH_JS = '''<script>(function(){
+function init(){
+ var h=document.querySelector('.bracha-landing .bracha-golden-header');if(!h||h.dataset.gh)return;h.dataset.gh='1';
+ var b=h.querySelector('.gh-burger'),m=h.querySelector('.gh-menu');if(!b||!m)return;
+ var mq=window.matchMedia('(max-width:1023px)');
+ function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'סגירת תפריט':'פתיחת תפריט');}
+ function sync(){if(!mq.matches)set(false);[].forEach.call(m.querySelectorAll('a'),function(a){a.tabIndex=(mq.matches&&!h.classList.contains('open'))?-1:0;});}
+ b.addEventListener('click',function(){set(!h.classList.contains('open'));sync();});
+ m.addEventListener('click',function(e){if(e.target.closest('a')){set(false);sync();}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);sync();b.focus();}});
+ document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target)){set(false);sync();}});
+ if(mq.addEventListener)mq.addEventListener('change',sync);sync();
+ /* scrollspy */
+ var links=[].slice.call(m.querySelectorAll('a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var k=secs.indexOf(en.target);if(k>-1){links.forEach(function(l){l.classList.remove('active');l.removeAttribute('aria-current');});links[k].classList.add('active');links[k].setAttribute('aria-current','true');}}});},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(function(x){if(x)io.observe(x);});}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>'''
 holder = find('b-style-holder')[0]
 holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": JS}, "elements": []})
 holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": SLIDER_JS}, "elements": []})
+holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": GH_JS}, "elements": []})
 holder['elements'].append({"id": rid(), "elType": "widget", "widgetType": "html", "isInner": False, "settings": {"html": CSS}, "elements": []})
 d['content'] = [root]
 json.dump(d, open(os.path.join(HERE, 'bracha_template_upgraded.json'), 'w', encoding='utf-8'), ensure_ascii=False)
