@@ -33,6 +33,7 @@ def render(m):
     return r
 body = re.sub(r'<!-- wp:([\w/-]+)( \{.*?\})? /-->', render, tpl)
 body = re.sub(r'<!-- /?wp:[^>]*-->\n?', '', body)
+body = body.replace('class="wp-block-group ', 'class="wp-block-group is-layout-flow wp-block-group-is-layout-flow ')   # classes WordPress adds when rendering groups
 # head + body tag of a public store page (theme + WooCommerce styles); drop its scripts, keep my inline script from the template
 page = get('%s/product/%s/' % (SITE, prod['slug']), auth=False)
 head = re.search(r'<head>.*?</head>', page, re.S).group(0)
