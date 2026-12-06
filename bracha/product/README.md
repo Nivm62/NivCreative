@@ -18,6 +18,11 @@ python3 preview_replica.py <product_id> out.html   # העתק לבדיקה (רא
 ## שחזור
 Appearance › Editor › Templates › Single Product › Clear customizations, או `DELETE /wp-json/wp/v2/templates/hostinger-ai-theme//single-product?force=true`. התבנית המקורית שמורה ב-`single-product.orig.html`.
 
+## מצב פרסום
+2026-12-06: החנות הועברה מ-"Coming soon" ל-**Live** (WooCommerce › Site visibility; `woocommerce_coming_soon = no`) לבקשת הבעלים. חנות, דפי מוצר, עגלה וקופה גלויים לכל מבקר.
+לחזרה: `POST /wp-json/wc-admin/options {"woocommerce_coming_soon":"yes"}`. לפני כן היה `yes` (עם `store_pages_only = yes`).
+עדיין פתוח: אין אמצעי תשלום או משלוח (בקופה: "There are no payment methods available"), הקופה והחנות בעיצוב ברירת המחדל של התבנית (אנגלית, מדינת ברירת מחדל US), ושפת האתר en_US.
+
 ## אימות
 החנות במצב "בקרוב" של WooCommerce (דפי חנות חסומים למבקרים; גלויים רק למנהל מחובר). לצורך הבדיקה הופעל זמנית הקישור הפרטי של WooCommerce (Site visibility › private link; באישור הבעלים) וכובה בסיום.
 נבדק בדפדפן על הדפים **האמיתיים** (2026-12-06): כל 7 המוצרים במובייל 390, ופאזל אותיות גם בדסקטופ 1440 – ללא גלישה אופקית וללא שגיאות JS. תפריט ההמבורגר, הודעת הוואטסאפ עם שם המוצר והמחיר,
