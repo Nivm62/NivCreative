@@ -1,0 +1,145 @@
+/* Bracha catalog v2 — pastel cards (mockup of 2026-12-06). Scoped to .bracha-catalog inside .bracha-landing.
+   Palette: navy #17284d, mint #c9f0e7, lavender #e4dcf8, pink #fbd9e8, price pill #fce4ee, button #f2549c→#d02a76. */
+.bracha-catalog{--navy:#17284d;--ink:#2c3a63;--mint:#c9f0e7;--lav:#e4dcf8;--pink:#fbd9e8;--pill:#fce4ee;--rose:#ee5f9c;direction:rtl;text-align:right;color:var(--navy);font-family:'Heebo','Assistant',sans-serif;position:relative;overflow:hidden;isolation:isolate;scroll-margin-top:112px}
+html body .bracha-landing .bracha-catalog{background:linear-gradient(180deg,#fdf7f2,#fcefea);padding:clamp(26px,5vw,64px) clamp(12px,4vw,48px) clamp(30px,4vw,56px)!important}
+.bracha-catalog *{box-sizing:border-box}
+.bracha-catalog .elementor-widget{margin:0!important}
+.bracha-catalog img{max-width:100%;height:auto;display:block}
+.bracha-catalog a{text-decoration:none}
+.bracha-catalog p{margin:0}
+.bracha-catalog :focus-visible{outline:3px solid #17284d;outline-offset:3px;border-radius:10px}
+.bracha-catalog .bc-inner{width:100%;max-width:1160px;margin-inline:auto;position:relative;z-index:1}
+
+/* ---- heading: book icon, pink title pill with rays, mint subtitle pill with heart ---- */
+.bracha-catalog .bc-head{position:relative;align-items:center;text-align:center;gap:10px;margin:0 auto clamp(18px,3vw,32px);max-width:760px;padding:30px 0 0}
+.bracha-catalog .bc-head::before{content:"";position:absolute;top:0;left:50%;width:48px;height:36px;margin-left:-24px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M30 9C22 3 10 3 3 7v31c7-4 19-4 27 2 8-6 20-6 27-2V7c-7-4-19-4-27 2ZM30 9v31' fill='%23fff4dc' stroke='%23f3a634' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.bracha-catalog .bc-ribbon{position:relative;width:calc(100% - 60px);max-width:560px;align-items:center;justify-content:center;padding:10px clamp(22px,5vw,50px)!important;border-radius:999px;background:linear-gradient(180deg,#fcd9e8,#fbe5ef);box-shadow:0 8px 22px rgba(224,128,164,.2)}
+.bracha-catalog .bc-ribbon::before,.bracha-catalog .bc-ribbon::after{content:"";position:absolute;top:-6px;width:30px;height:30px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23ee5f9c' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M6 10 20 20M4 22 18 24M14 4 22 14'/%3E%3C/svg%3E") center/contain no-repeat}
+.bracha-catalog .bc-ribbon::before{left:-26px}
+.bracha-catalog .bc-ribbon::after{right:-26px;transform:scaleX(-1)}
+html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-h2 h2.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-size:clamp(21px,5.6vw,40px)!important;line-height:1.2!important;color:var(--navy)!important;text-align:center!important;font-weight:800!important;margin:0}
+.bracha-catalog .bc-pill{position:relative;align-items:center;justify-content:center;width:100%;max-width:620px;padding:8px 42px 8px 14px!important;border-radius:999px;background:var(--mint);margin:0}
+.bracha-catalog .bc-pill p{color:var(--navy);font:600 clamp(12px,3.15vw,18px)/1.35 Heebo,sans-serif;text-align:center}
+.bracha-catalog .bc-pill::after{content:"";position:absolute;left:14px;top:50%;width:26px;height:26px;margin-top:-13px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21 3.6 12.6C.5 9.500 1.600 4.500 5.600 3.600 8.400 3 10.600 4.400 12 6.400 13.400 4.400 15.600 3 18.400 3.600c4 .9 5.100 5.900 2 9Z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---- grid + cards ---- */
+.bracha-catalog .bc-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;position:relative}
+/* Elementor gives every container a full-size ::before (background overlay): reset what it sets so these decorations sit at the grid's bottom corners */
+.bracha-catalog .bc-grid::before,.bracha-catalog .bc-grid::after{content:"";position:absolute;pointer-events:none;z-index:0;top:auto;right:auto;bottom:6px;opacity:1;border-radius:0;mix-blend-mode:normal;filter:none;transition:none}
+.bracha-catalog .bc-grid::before{left:0;width:64px;height:64px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 40V26' stroke='%2342b99a' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Cpath d='M40 30C30 28 26 20 28 13c8 0 13 6 12 17ZM40 28c8-2 14-8 14-15-8 0-13 6-14 15Z' fill='%2362d1ad' stroke='%2342b99a' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='6' y='56' width='68' height='15' rx='4' fill='%238fd9cf' stroke='%236cc5ba' stroke-width='2'/%3E%3Crect x='12' y='41' width='58' height='15' rx='4' fill='%23c9bdf0' stroke='%23ab9be2' stroke-width='2'/%3E%3Cpath d='M16 63.500h52M22 48.500h42' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.bracha-catalog .bc-grid::after{right:4px;bottom:64px;width:34px;height:34px;transform:rotate(14deg);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ee6fa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21 3.600 12.600C.500 9.500 1.600 4.500 5.600 3.600 8.400 3 10.600 4.400 12 6.400 13.400 4.400 15.600 3 18.400 3.600c4 .9 5.100 5.900 2 9Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.bracha-catalog .bc-card{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:9px 8px 10px!important;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid #fff;box-shadow:0 8px 22px rgba(214,150,170,.17);height:100%;transition:transform .25s cubic-bezier(.23,1,.32,1),box-shadow .25s ease}
+.bracha-catalog .bc-card>.elementor-widget,.bracha-catalog .bc-card>.e-con{width:100%}
+
+/* title pill with tone + icon */
+html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-title h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{position:relative;display:flex;align-items:center;min-height:40px;margin:0;padding:6px 10px 6px 36px;border-radius:999px;background:var(--tone,var(--mint));color:var(--navy)!important;
+ text-align:right!important;font-size:12px!important;line-height:1.2!important;font-weight:800!important;overflow-wrap:anywhere}
+.bracha-catalog .bc-title h3::after{content:"";position:absolute;left:5px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:rgba(255,255,255,.6) var(--ico) center/16px no-repeat}
+.bracha-catalog .bc-t-mint{--tone:var(--mint)}.bracha-catalog .bc-t-lav{--tone:var(--lav)}.bracha-catalog .bc-t-pink{--tone:var(--pink)}
+.bracha-catalog .bc-i-star{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.900 6.800 19.600l1-5.800L3.500 9.700l5.900-.8Z'/%3E%3C/svg%3E")}
+.bracha-catalog .bc-i-book{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6C9 4 5.500 4 3 5v13c2.500-1 6-1 9 1 3-2 6.500-2 9-1V5c-2.500-1-6-1-9 1ZM12 6v13'/%3E%3C/svg%3E")}
+.bracha-catalog .bc-i-cards{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='9' y='3.500' width='11' height='14' rx='2' transform='rotate(9 14.500 10.500)'/%3E%3Crect x='4' y='6' width='11' height='14' rx='2' transform='rotate(-7 9.500 13)'/%3E%3C/svg%3E")}
+.bracha-catalog .bc-i-drop{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.500s6 6.200 6 10.600a6 6 0 0 1-12 0C6 9.700 12 3.500 12 3.500Z'/%3E%3C/svg%3E")}
+.bracha-catalog .bc-i-puzzle{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4.500a2 2 0 1 1 4 0V6h3.500A1.500 1.500 0 0 1 18 7.500V11h1.500a2 2 0 1 1 0 4H18v3.500a1.500 1.500 0 0 1-1.500 1.500H13v-1.500a2 2 0 1 0-4 0V20H5.500A1.500 1.500 0 0 1 4 18.500V15h1.500a2 2 0 1 0 0-4H4V7.500A1.500 1.500 0 0 1 5.500 6H9Z'/%3E%3C/svg%3E")}
+.bracha-catalog .bc-i-brain{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.500 4.500A3 3 0 0 0 6.600 7 3.200 3.200 0 0 0 4 10.200c0 1 .4 1.800 1.100 2.400A3.300 3.300 0 0 0 6 18a3 3 0 0 0 3.500 1.900V4.500ZM14.500 4.500A3 3 0 0 1 17.400 7 3.200 3.200 0 0 1 20 10.200c0 1-.4 1.800-1.100 2.400A3.300 3.300 0 0 1 18 18a3 3 0 0 1-3.500 1.900V4.500Z'/%3E%3C/svg%3E")}
+.bracha-catalog .bc-i-target{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='13' r='8'/%3E%3Ccircle cx='11' cy='13' r='4.500'/%3E%3Cpath d='m11 13 8.500-8.500M16 4h4.500v4.500'/%3E%3C/svg%3E")}
+
+.bracha-catalog .bc-desc,.bracha-catalog .bc-desc p{text-align:right;font-size:12px;line-height:1.35;color:var(--ink);padding:0 4px}
+.bracha-catalog .bc-img a{display:block;position:relative;border-radius:12px;background:#fffaf8;overflow:hidden;cursor:zoom-in}
+.bracha-catalog .bc-img img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fffaf8;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.bracha-catalog .bc-img-cover img{object-fit:cover;object-position:50% 36%}
+.bracha-catalog .bc-img a::after{content:"";position:absolute;left:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6'/%3E%3Cpath d='m15 15 5 5M8 10.500h5M10.500 8v5'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 2px 8px rgba(23,40,77,.18)}
+
+/* price pill + order button */
+.bracha-catalog .bc-price{margin-top:auto;display:flex;justify-content:center}
+.bracha-catalog .bc-price p{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 14px;border-radius:999px;background:var(--pill);text-align:center;line-height:1.25}
+.bracha-catalog .bc-price .bc-price-l{font-size:12.5px;font-weight:600;color:var(--ink)}
+.bracha-catalog .bc-price .bc-price-n{font-size:18px;font-weight:800;color:var(--navy)}
+.bracha-catalog .bc-price .bc-price-ask{font-size:14px;font-weight:700;color:var(--navy);padding:4px 0}
+html body .bracha-landing .bracha-catalog .bc-btn .elementor-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin:0;padding:7px 8px;border-radius:999px;background:linear-gradient(180deg,#f2549c,#d02a76)!important;color:#fff!important;
+ font:800 14.5px/1.2 Heebo,sans-serif;letter-spacing:0;text-transform:none;text-align:center;border:0;box-shadow:0 6px 14px rgba(208,42,118,.28);transition:transform .18s ease-out,box-shadow .18s ease-out;white-space:normal}
+html body .bracha-landing .bracha-catalog .bc-btn .elementor-button:active{transform:scale(.97)}
+.bracha-catalog .bc-btn .elementor-button-content-wrapper{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-direction:row}
+.bracha-catalog .bc-btn .elementor-button-icon svg{width:1.15em;height:1.15em;fill:#fff}
+@media (hover:hover) and (pointer:fine){
+ .bracha-catalog .bc-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(214,150,170,.28)}
+ .bracha-catalog .bc-img a:hover img{transform:scale(1.04)}
+ html body .bracha-landing .bracha-catalog .bc-btn .elementor-button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(208,42,118,.38)}
+}
+
+/* ---- contact + terms (same content as before, new palette) ---- */
+.bracha-catalog .bc-contact{margin:clamp(20px,3vw,36px) auto 0;max-width:780px;width:100%;padding:clamp(18px,3vw,30px)!important;border-radius:24px;background:rgba(255,255,255,.94);border:1px solid #fff;box-shadow:0 10px 28px rgba(214,150,170,.18);align-items:center;text-align:center;gap:6px;position:relative;z-index:1}
+html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-brand h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-size:clamp(24px,3.4vw,34px)!important;color:var(--navy)!important;text-align:center!important;font-weight:800!important;margin:0}
+.bracha-catalog .bc-tag p{font-size:clamp(14px,1.8vw,17px);font-weight:600;color:var(--ink);text-align:center;line-height:1.5}
+html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-ask h4.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-size:clamp(16px,2vw,20px)!important;color:var(--navy)!important;text-align:center!important;font-weight:700!important;margin:6px 0 0}
+html body .bracha-landing .bracha-catalog .bc-call .elementor-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 30px;border-radius:999px;background:linear-gradient(180deg,#f2549c,#d02a76)!important;color:#fff!important;font:800 clamp(20px,3vw,26px)/1.1 Heebo,sans-serif;letter-spacing:.02em;border:0;box-shadow:0 6px 16px rgba(208,42,118,.28);transition:transform .18s ease-out}
+html body .bracha-landing .bracha-catalog .bc-call .elementor-button:active{transform:scale(.97)}
+.bracha-catalog .bc-call .elementor-button-content-wrapper{display:inline-flex;align-items:center;gap:10px;flex-direction:row}
+.bracha-catalog .bc-call .elementor-button-icon svg{width:1.1em;height:1.1em;fill:#fff}
+.bracha-catalog .bc-terms{width:100%;max-width:560px;margin-top:10px;gap:0;text-align:right}
+.bracha-catalog .bc-term{flex-direction:row!important;align-items:center;gap:12px;padding:9px 4px!important;border-top:1px dashed rgba(238,95,156,.45)}
+.bracha-catalog .bc-term-ic{flex:0 0 28px;width:28px!important}
+.bracha-catalog .bc-term-ic img{width:28px;height:28px;object-fit:contain}
+.bracha-catalog .bc-term-t{flex:1 1 0;min-width:0;width:auto!important}
+.bracha-catalog .bc-term-t p{font-size:clamp(14px,1.7vw,16.5px);line-height:1.5;color:var(--ink);text-align:right}
+
+/* ---- lightbox (native <dialog>) ---- */
+.bracha-catalog .bc-lightbox{padding:0;border:0;background:transparent;max-width:min(92vw,820px);width:100%;overflow:visible;color:#fff;direction:rtl}
+.bracha-catalog .bc-lightbox::backdrop{background:rgba(23,40,77,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bracha-catalog .bc-lightbox[open]{animation:bcLb .22s cubic-bezier(.23,1,.32,1)}
+@keyframes bcLb{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.bracha-catalog .bc-lb-in{position:relative;display:grid;justify-items:center;gap:12px;padding:14px;border-radius:22px;background:#fffaf8;border:1px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.bracha-catalog .bc-lb-img{width:auto;max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px}
+.bracha-catalog .bc-lb-cap{color:var(--navy);font:700 17px/1.3 Heebo,sans-serif;text-align:center}
+.bracha-catalog .bc-lb-close{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#d02a76;color:#fff;font:700 24px/1 Heebo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 6px 16px rgba(0,0,0,.3);touch-action:manipulation}
+.bracha-catalog .bc-lb-close:active{transform:scale(.94)}
+
+/* ---- phone: the 7th (odd) card is a wide, centred card — price + button on the right, image on the left ---- */
+@media(max-width:767px){
+ .bracha-catalog .bc-grid>.bc-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(70%,280px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t t" "d d" "p i" "b i";column-gap:8px;row-gap:6px;align-items:center;height:auto}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-title{grid-area:t}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-desc{grid-area:d}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-img{grid-area:i}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-price{grid-area:p;margin-top:0}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-btn{grid-area:b}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-price p{padding:4px 10px}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-price .bc-price-n{font-size:16px}
+ .bracha-catalog .bc-card:last-child:nth-child(odd) .bc-img img{aspect-ratio:1/1}
+}
+
+/* ---- tablet / desktop ---- */
+@media(min-width:768px){
+ .bracha-catalog .bc-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+ .bracha-catalog .bc-grid>.bc-card{grid-column:span 2;width:auto!important;justify-self:stretch!important}
+ .bracha-catalog .bc-grid>.bc-card:last-child:nth-child(odd){grid-column:3/span 2}
+ .bracha-catalog .bc-card{padding:12px 11px 13px!important;border-radius:24px;gap:8px}
+ html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-title h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-size:clamp(15px,1.6vw,19px)!important;min-height:48px;padding-left:46px}
+ .bracha-catalog .bc-title h3::after{width:32px;height:32px;margin-top:-16px;background-size:18px}
+ .bracha-catalog .bc-desc,.bracha-catalog .bc-desc p{font-size:15px}
+ .bracha-catalog .bc-price .bc-price-n{font-size:24px}
+ .bracha-catalog .bc-price .bc-price-l{font-size:14px}
+ html body .bracha-landing .bracha-catalog .bc-btn .elementor-button{font-size:16px;min-height:46px}
+ .bracha-catalog .bc-grid::before{width:96px;height:96px;left:4px}
+ .bracha-catalog .bc-grid::after{width:50px;height:50px;right:14px;bottom:90px}
+}
+@media(min-width:1100px){
+ .bracha-catalog .bc-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .bracha-catalog .bc-grid>.bc-card:nth-child(5){grid-column:2/span 2}
+ .bracha-catalog .bc-grid>.bc-card:nth-child(7){grid-column:6/span 2}
+ .bracha-catalog .bc-grid>.bc-card:last-child:nth-child(odd){grid-column:6/span 2}
+}
+@media(max-width:340px){
+ html body .bracha-landing .bracha-catalog .bc-btn .elementor-button{font-size:12.5px;padding:6px 4px}
+ html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-title h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{font-size:12.5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .bracha-catalog *,.bracha-catalog *::before{transition:none!important}
+ .bracha-catalog .bc-lightbox[open]{animation:none}
+ .bracha-catalog .elementor-invisible{visibility:visible!important}
+ .bracha-catalog .animated{animation:none!important}
+}
