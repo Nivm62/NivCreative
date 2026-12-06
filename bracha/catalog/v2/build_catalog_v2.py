@@ -6,7 +6,7 @@
   build_catalog_v2.py --live       -> also writes it to the live page 45 (the previous data is saved first to backups/)
 
 Only the catalog section (container with class `bracha-catalog`) and its style/script widget (`bc-assets`) are replaced; the rest of the page is untouched.
-Order, tones and icons follow the mockup. Prices/WhatsApp messages come from ../products.he.json. Images: media already on the new site.
+Order, tones and icons follow the mockup. Prices come from ../products.he.json; every card (title, image, button, whole card) links to /product/<slug>/. Images: media already on the new site.
 Auth: ~/.claude.json (never printed)."""
 import json, os, re, sys, time, html as _h, urllib.request, urllib.error
 from urllib.parse import quote
@@ -45,30 +45,31 @@ def IMG(url, mid, cls, alt='', deco=True, link=None):
     return W('image', **s)
 def H(text, tag, cls): return W('heading', title=text, header_size=tag, _css_classes=cls)
 def T(h, cls=''): return W('text-editor', editor=h, _css_classes=cls)
-def BTN(text, url, cls, icon, lib):
-    return W('button', text=text, link={"url": url, "is_external": "on", "nofollow": "on"}, _css_classes=cls, selected_icon={"value": icon, "library": lib}, icon_align='row')
+def BTN(text, url, cls, icon, lib, aria=None, external=False):
+    link = {"url": url, "is_external": "on" if external else "", "nofollow": "on" if external else ""}
+    if aria: link["custom_attributes"] = "aria-label|" + aria
+    return W('button', text=text, link=link, _css_classes=cls, selected_icon={"value": icon, "library": lib}, icon_align='row')
 def ANIM(b): b['settings'].update(animation='fadeInUp', animation_duration='slow'); return b
 def wa_link(msg): return WA + '?text=' + quote(msg, safe='')
 
 products = {p['id']: p for p in P['products']}
 def card(pid, tone, icon):
     p = products[pid]; t = TITLE_FIX.get(p['title'], p['title']); m = MEDIA['catalog-%s.webp' % pid]
-    msg = p['whatsapp_message'].replace(p['title'], t)
+    page = '/product/%s/' % pid                      # the product page (slug = product id)
     img = IMG(m['url'], m['id'], 'bc-img' + (' bc-img-cover' if pid == 'letter-stories' else ''), alt=t + ' – תמונת המוצר', deco=False,
-              link={"url": m['url'], "is_external": "", "nofollow": "", "custom_attributes": "aria-label|הגדלת התמונה: " + t})
+              link={"url": page, "is_external": "", "nofollow": "", "custom_attributes": "tabindex|-1"})
     price = T('<p><span class="bc-price-l">מחיר:</span><strong class="bc-price-n"><bdi>%s ₪</bdi></strong></p>' % p['launch_price_ils'], 'bc-price')
-    return ANIM(BOX([H(t, 'h3', 'bc-title bc-t-%s bc-i-%s' % (tone, icon)), T('<p>%s</p>' % re.sub(r'(\d+×\d+)', r'<bdi dir="ltr">\1</bdi>', _h.escape(p['description'])), 'bc-desc'), img, price,
-                     BTN('להזמנה', wa_link(msg), 'bc-btn', 'fas fa-shopping-cart', 'fa-solid')], 'bc-card'))
+    title = H(t, 'h3', 'bc-title bc-t-%s bc-i-%s' % (tone, icon)); title['settings']['link'] = {"url": page, "is_external": "", "nofollow": ""}
+    return ANIM(BOX([title, T('<p>%s</p>' % re.sub(r'(\d+×\d+)', r'<bdi dir="ltr">\1</bdi>', _h.escape(p['description'])), 'bc-desc'), img, price,
+                     BTN('להזמנה', page, 'bc-btn', 'fas fa-shopping-cart', 'fa-solid', aria='להזמנה: ' + t)], 'bc-card'))
 
 head = BOX([BOX([H(HEADING, 'h2', 'bc-h2')], 'bc-ribbon'), BOX([T('<p>%s</p>' % SUBTITLE)], 'bc-pill')], 'bc-head')
 def term(icon, text): return BOX([IMG(RASTER['catalog-%s.svg' % icon]['url'], RASTER['catalog-%s.svg' % icon]['id'], 'bc-term-ic'), T('<p>%s</p>' % _h.escape(text), 'bc-term-t')], 'bc-term', 'row')
 terms = BOX([term('payment', P['payment']), term('receipt', P['terms'][0]), term('delivery', P['terms'][1]), term('receipt', P['terms'][2])], 'bc-terms')
 contact = ANIM(BOX([H('ברכה ברנס', 'h3', 'bc-brand'), T('<p>מנטורית לגיל הרך ומומחית ברכישת הקריאה</p>', 'bc-tag'), H('לפרטים ולהזמנות בוואטסאפ', 'h4', 'bc-ask'),
-                    BTN(P['contact_phone'], WA + '?text=' + quote('שלום ברכה, אשמח לקבל פרטים על המוצרים.', safe=''), 'bc-call', 'fab fa-whatsapp', 'fa-brands'), terms], 'bc-contact'))
-lightbox = W('html', html='<dialog class="bc-lightbox" aria-label="הגדלת תמונה"><div class="bc-lb-in"><button type="button" class="bc-lb-close" aria-label="סגירת התמונה המוגדלת">×</button>'
-                           '<img class="bc-lb-img" alt="" decoding="async"><p class="bc-lb-cap"></p></div></dialog>', _css_classes='bc-lb-w')
-section = BOX([BOX([head, BOX([card(*o) for o in ORDER], 'bc-grid'), contact, lightbox], 'bc-inner')], 'bracha-catalog', eid='products-catalog')
-css = open(os.path.join(HERE, 'catalog_v2.css'), encoding='utf-8').read(); js = open(os.path.join(HERE, '../catalog.js'), encoding='utf-8').read()
+                    BTN(P['contact_phone'], WA + '?text=' + quote('שלום ברכה, אשמח לקבל פרטים על המוצרים.', safe=''), 'bc-call', 'fab fa-whatsapp', 'fa-brands', external=True), terms], 'bc-contact'))
+section = BOX([BOX([head, BOX([card(*o) for o in ORDER], 'bc-grid'), contact], 'bc-inner')], 'bracha-catalog', eid='products-catalog')
+css = open(os.path.join(HERE, 'catalog_v2.css'), encoding='utf-8').read(); js = open(os.path.join(HERE, 'catalog_v2.js'), encoding='utf-8').read()
 assets = W('html', html='<style>%s</style><script>%s</script>' % (css, js), _css_classes='bc-assets')
 
 def cls(e): return (e['settings'].get('css_classes') or e['settings'].get('_css_classes') or '').split()

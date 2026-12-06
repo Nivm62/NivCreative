@@ -36,6 +36,9 @@ html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-h2 h2.ele
 .bracha-catalog .bc-card{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:9px 8px 10px!important;border-radius:20px;background:rgba(255,255,255,.94);border:1px solid #fff;box-shadow:0 8px 22px rgba(214,150,170,.17);height:100%;transition:transform .25s cubic-bezier(.23,1,.32,1),box-shadow .25s ease}
 .bracha-catalog .bc-card>.elementor-widget,.bracha-catalog .bc-card>.e-con{width:100%}
 
+/* title, image and button all link to the product page (a click anywhere on the card does too: see the script) */
+.bracha-catalog .bc-title a{color:inherit!important;text-decoration:none}
+
 /* title pill with tone + icon */
 html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-title h3.elementor-heading-title.elementor-heading-title.elementor-heading-title{position:relative;display:flex;align-items:center;min-height:40px;margin:0;padding:6px 10px 6px 36px;border-radius:999px;background:var(--tone,var(--mint));color:var(--navy)!important;
  text-align:right!important;font-size:12px!important;line-height:1.2!important;font-weight:800!important;overflow-wrap:anywhere}
@@ -50,10 +53,9 @@ html body .bracha-landing .bracha-catalog .elementor-widget-heading.bc-title h3.
 .bracha-catalog .bc-i-target{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='13' r='8'/%3E%3Ccircle cx='11' cy='13' r='4.500'/%3E%3Cpath d='m11 13 8.500-8.500M16 4h4.500v4.500'/%3E%3C/svg%3E")}
 
 .bracha-catalog .bc-desc,.bracha-catalog .bc-desc p{text-align:right;font-size:12px;line-height:1.35;color:var(--ink);padding:0 4px}
-.bracha-catalog .bc-img a{display:block;position:relative;border-radius:12px;background:#fffaf8;overflow:hidden;cursor:zoom-in}
+.bracha-catalog .bc-img a{display:block;position:relative;border-radius:12px;background:#fffaf8;overflow:hidden;cursor:pointer}
 .bracha-catalog .bc-img img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#fffaf8;transition:transform .35s cubic-bezier(.23,1,.32,1)}
 .bracha-catalog .bc-img-cover img{object-fit:cover;object-position:50% 36%}
-.bracha-catalog .bc-img a::after{content:"";position:absolute;left:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317284d' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6'/%3E%3Cpath d='m15 15 5 5M8 10.500h5M10.500 8v5'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 2px 8px rgba(23,40,77,.18)}
 
 /* price pill + order button */
 .bracha-catalog .bc-price{margin-top:auto;display:flex;justify-content:center}
@@ -87,17 +89,6 @@ html body .bracha-landing .bracha-catalog .bc-call .elementor-button:active{tran
 .bracha-catalog .bc-term-ic img{width:28px;height:28px;object-fit:contain}
 .bracha-catalog .bc-term-t{flex:1 1 0;min-width:0;width:auto!important}
 .bracha-catalog .bc-term-t p{font-size:clamp(14px,1.7vw,16.5px);line-height:1.5;color:var(--ink);text-align:right}
-
-/* ---- lightbox (native <dialog>) ---- */
-.bracha-catalog .bc-lightbox{padding:0;border:0;background:transparent;max-width:min(92vw,820px);width:100%;overflow:visible;color:#fff;direction:rtl}
-.bracha-catalog .bc-lightbox::backdrop{background:rgba(23,40,77,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.bracha-catalog .bc-lightbox[open]{animation:bcLb .22s cubic-bezier(.23,1,.32,1)}
-@keyframes bcLb{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-.bracha-catalog .bc-lb-in{position:relative;display:grid;justify-items:center;gap:12px;padding:14px;border-radius:22px;background:#fffaf8;border:1px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.bracha-catalog .bc-lb-img{width:auto;max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px}
-.bracha-catalog .bc-lb-cap{color:var(--navy);font:700 17px/1.3 Heebo,sans-serif;text-align:center}
-.bracha-catalog .bc-lb-close{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#d02a76;color:#fff;font:700 24px/1 Heebo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 6px 16px rgba(0,0,0,.3);touch-action:manipulation}
-.bracha-catalog .bc-lb-close:active{transform:scale(.94)}
 
 /* ---- phone: the 7th (odd) card is a wide, centred card — price + button on the right, image on the left ---- */
 @media(max-width:767px){
@@ -139,7 +130,6 @@ html body .bracha-landing .bracha-catalog .bc-call .elementor-button:active{tran
 }
 @media(prefers-reduced-motion:reduce){
  .bracha-catalog *,.bracha-catalog *::before{transition:none!important}
- .bracha-catalog .bc-lightbox[open]{animation:none}
- .bracha-catalog .elementor-invisible{visibility:visible!important}
+  .bracha-catalog .elementor-invisible{visibility:visible!important}
  .bracha-catalog .animated{animation:none!important}
 }
