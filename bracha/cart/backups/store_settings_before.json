@@ -1,0 +1,12 @@
+{
+ "settings": {
+  "woocommerce_default_country": "US:CA",
+  "woocommerce_cart_redirect_after_add": "no"
+ },
+ "zones": [
+  {
+   "id": 0,
+   "name": "Locations not covered by your other zones"
+  }
+ ]
+}
