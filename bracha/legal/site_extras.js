@@ -95,6 +95,7 @@
     if (store.get(PKEY) === '1') return;
     if (document.getElementById('pv-bar')) return;
     var bar = mk('div', 'pv-bar'); bar.id = 'pv-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'הודעת פרטיות');
+    var hh = mk('span', 'pv-h'); hh.appendChild(icon(['M12 21C5 15.5 3 12.2 3 8.8 3 6 5 4 7.6 4c1.8 0 3.3.9 4.4 2.6C13.1 4.9 14.6 4 16.4 4 19 4 21 6 21 8.8c0 3.4-2 6.7-9 12.2Z'], 24));
     var t = mk('div', 'pv-t');
     t.appendChild(mk('strong', '', 'הפרטיות שלך חשובה לנו'));
     var p = mk('p', '', 'אנחנו משתמשים רק בעוגיות הנחוצות לתפעול האתר, ואוספים מידע אישי רק לצורך הזמנה או פנייה. ');
@@ -102,10 +103,10 @@
     t.appendChild(p);
     var ok = mk('button', 'pv-ok', 'הבנתי'); ok.type = 'button';
     ok.addEventListener('click', function(){ store.set(PKEY, '1'); bar.remove(); root.style.removeProperty('--pvh'); root.classList.remove('pv-on'); var b = document.getElementById('a11y-btn'); if (b) b.focus(); });
-    bar.appendChild(t); bar.appendChild(ok);
+    bar.appendChild(hh); bar.appendChild(t); bar.appendChild(ok);
     document.body.appendChild(bar);
     root.classList.add('pv-on');
-    var size = function(){ root.style.setProperty('--pvh', bar.offsetHeight + 'px'); };
+    var size = function(){ root.style.setProperty('--pvh', (bar.offsetHeight + 16) + 'px'); };
     size(); window.addEventListener('resize', size);
   }
 
