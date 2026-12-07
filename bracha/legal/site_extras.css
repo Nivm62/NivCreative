@@ -1,0 +1,48 @@
+/* Accessibility menu, privacy notice and legal footer links (legal/site_extras.js, shipped inside the shared header pattern). The widget root is a child of <html>, outside <body>, so the text-size zoom on body does not touch it. */
+html{--az:1;--pvh:0px}
+html.a11y-zoom body{zoom:var(--az)}
+html.a11y-invert{filter:invert(1) hue-rotate(180deg)}
+html.a11y-gray{filter:grayscale(1)}
+html.a11y-gray.a11y-invert{filter:grayscale(1) invert(1) hue-rotate(180deg)}
+html.a11y-invert img,html.a11y-invert video,html.a11y-invert svg image{filter:invert(1) hue-rotate(180deg)}
+html.a11y-contrast body,html.a11y-contrast body *{background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important}
+html.a11y-contrast body a,html.a11y-contrast body a *{color:#ffe14d!important}
+html.a11y-contrast body svg{color:#fff!important;stroke:currentColor}
+html.a11y-links body a{text-decoration:underline!important;text-underline-offset:3px;background-color:#fff36b!important;color:#000!important;outline:2px solid #000}
+html.a11y-head body :is(h1,h2,h3,h4,h5,h6){background:#fff7b8!important;color:#000!important;outline:3px solid #7a1263;outline-offset:4px}
+html.a11y-font body,html.a11y-font body *{font-family:Arial,'Heebo',sans-serif!important}
+html.a11y-space body,html.a11y-space body *{letter-spacing:.06em!important;word-spacing:.14em!important;line-height:1.8!important}
+html.a11y-noanim *,html.a11y-noanim *::before,html.a11y-noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 10-6.5 1.6L9 20z' fill='black' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") 4 2,auto!important}
+html #a11y-root{direction:rtl;font:500 16px/1.4 'Heebo','Assistant',Arial,sans-serif;color:#0d1b4a;zoom:1}
+html #a11y-root *{box-sizing:border-box}
+html #a11y-root .a11y-fab{position:fixed;z-index:2147483000;left:16px;bottom:calc(16px + var(--pvh));display:grid;place-items:center;width:56px;height:56px;margin:0;padding:0;border:3px solid #fff;border-radius:50%;background:#0d1b4a;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(13,27,74,.4);-webkit-appearance:none;appearance:none}
+html #a11y-root .a11y-fab svg,html #a11y-root .a11y-x svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html #a11y-root .a11y-fab:hover{background:#9b0b54}
+html #a11y-root button:focus-visible,html #a11y-root a:focus-visible{outline:3px solid #ffd24a;outline-offset:2px;box-shadow:0 0 0 5px #0d1b4a}
+html #a11y-root .a11y-panel{position:fixed;z-index:2147483001;left:16px;bottom:calc(84px + var(--pvh));width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 110px - var(--pvh));overflow:auto;border-radius:20px;background:#fff;color:#0d1b4a;box-shadow:0 14px 40px rgba(13,27,74,.35);border:2px solid #0d1b4a}
+html #a11y-root .a11y-panel[hidden]{display:none}
+html #a11y-root .a11y-head-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0d1b4a;color:#fff;font-size:18px}
+html #a11y-root .a11y-x{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+html #a11y-root .a11y-body{padding:14px 16px 16px}
+html #a11y-root .a11y-zrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+html #a11y-root .a11y-z{flex:none;min-width:64px;height:48px;margin:0;padding:0 12px;border:2px solid #0d1b4a;border-radius:12px;background:#fff;color:#0d1b4a;font:800 20px/1 'Heebo',Arial,sans-serif;cursor:pointer}
+html #a11y-root .a11y-zv{flex:1;text-align:center;font-weight:800;font-size:17px}
+html #a11y-root .a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html #a11y-root .a11y-opt{min-height:52px;margin:0;padding:6px 8px;border:2px solid #0d1b4a;border-radius:12px;background:#fff;color:#0d1b4a;font:700 15px/1.2 'Heebo',Arial,sans-serif;cursor:pointer;text-align:center}
+html #a11y-root .a11y-opt[aria-pressed=true]{background:#0d1b4a;color:#fff}
+html #a11y-root .a11y-reset{display:block;width:100%;min-height:48px;margin:12px 0 8px;padding:0 12px;border:2px solid #9b0b54;border-radius:12px;background:#fff;color:#9b0b54;font:800 16px/1 'Heebo',Arial,sans-serif;cursor:pointer}
+html #a11y-root .a11y-stmt{display:block;text-align:center;padding:8px;color:#0d1b4a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html #pv-bar{position:fixed;z-index:2147482990;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:14px 20px;background:#fff;color:#0d1b4a;border-top:3px solid #c80f6d;box-shadow:0 -8px 24px rgba(13,27,74,.18);direction:rtl;font:500 15px/1.5 'Heebo','Assistant',Arial,sans-serif;box-sizing:border-box}
+html #pv-bar .pv-t{flex:1 1 420px;max-width:860px}
+html #pv-bar strong{display:block;font-size:18px;font-weight:800;color:#9b0b54}
+html #pv-bar p{margin:2px 0 0;color:#25264d}
+html #pv-bar a{color:#7c0a45;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html #pv-bar .pv-ok{flex:none;min-height:46px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#d6157b,#a30b59);color:#fff;font:800 16px/1 'Heebo',Arial,sans-serif;cursor:pointer}
+html #pv-bar button:focus-visible,html #pv-bar a:focus-visible{outline:3px solid #0d1b4a;outline-offset:2px}
+html body .gh-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:0 0 6px;padding:0;direction:rtl;font:700 15px/1.5 'Heebo','Assistant',Arial,sans-serif}
+html body .gh-legal a{display:inline-block;padding:8px 4px;color:#7c0a45;text-decoration:underline;text-underline-offset:3px}
+html body .gh-legal-f{margin:0;padding:22px 16px 30px;text-align:center;direction:rtl;background:#fdeaf1;color:#25264d;font:500 14px/1.5 'Heebo','Assistant',Arial,sans-serif}
+html body .gh-legal-f p{margin:0}
+@media(max-width:520px){html #pv-bar{padding:10px 14px 12px;gap:8px;font-size:14px}html #pv-bar strong{font-size:16px}html #pv-bar .pv-ok{width:100%;min-height:42px}html #a11y-root .a11y-body{padding:12px}html #a11y-root .a11y-fab{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){html #a11y-root *{transition:none!important}}

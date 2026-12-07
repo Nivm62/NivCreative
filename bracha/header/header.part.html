@@ -233,6 +233,55 @@ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button:active{
  .bracha-landing .bracha-golden-header .gh-burger{width:38px;height:38px}
 }
 @media(prefers-reduced-motion:reduce){html body .bracha-landing .b-header.bracha-golden-header{animation:none}.bracha-landing .bracha-golden-header .gh-menu,.bracha-landing .bracha-golden-header .gh-burger span{transition:none}}
+/* Accessibility menu, privacy notice and legal footer links (legal/site_extras.js, shipped inside the shared header pattern). The widget root is a child of <html>, outside <body>, so the text-size zoom on body does not touch it. */
+html{--az:1;--pvh:0px}
+html.a11y-zoom body{zoom:var(--az)}
+html.a11y-invert{filter:invert(1) hue-rotate(180deg)}
+html.a11y-gray{filter:grayscale(1)}
+html.a11y-gray.a11y-invert{filter:grayscale(1) invert(1) hue-rotate(180deg)}
+html.a11y-invert img,html.a11y-invert video,html.a11y-invert svg image{filter:invert(1) hue-rotate(180deg)}
+html.a11y-contrast body,html.a11y-contrast body *{background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;text-shadow:none!important;box-shadow:none!important}
+html.a11y-contrast body a,html.a11y-contrast body a *{color:#ffe14d!important}
+html.a11y-contrast body svg{color:#fff!important;stroke:currentColor}
+html.a11y-links body a{text-decoration:underline!important;text-underline-offset:3px;background-color:#fff36b!important;color:#000!important;outline:2px solid #000}
+html.a11y-head body :is(h1,h2,h3,h4,h5,h6){background:#fff7b8!important;color:#000!important;outline:3px solid #7a1263;outline-offset:4px}
+html.a11y-font body,html.a11y-font body *{font-family:Arial,'Heebo',sans-serif!important}
+html.a11y-space body,html.a11y-space body *{letter-spacing:.06em!important;word-spacing:.14em!important;line-height:1.8!important}
+html.a11y-noanim *,html.a11y-noanim *::before,html.a11y-noanim *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 10-6.5 1.6L9 20z' fill='black' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") 4 2,auto!important}
+html #a11y-root{direction:rtl;font:500 16px/1.4 'Heebo','Assistant',Arial,sans-serif;color:#0d1b4a;zoom:1}
+html #a11y-root *{box-sizing:border-box}
+html #a11y-root .a11y-fab{position:fixed;z-index:2147483000;left:16px;bottom:calc(16px + var(--pvh));display:grid;place-items:center;width:56px;height:56px;margin:0;padding:0;border:3px solid #fff;border-radius:50%;background:#0d1b4a;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(13,27,74,.4);-webkit-appearance:none;appearance:none}
+html #a11y-root .a11y-fab svg,html #a11y-root .a11y-x svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html #a11y-root .a11y-fab:hover{background:#9b0b54}
+html #a11y-root button:focus-visible,html #a11y-root a:focus-visible{outline:3px solid #ffd24a;outline-offset:2px;box-shadow:0 0 0 5px #0d1b4a}
+html #a11y-root .a11y-panel{position:fixed;z-index:2147483001;left:16px;bottom:calc(84px + var(--pvh));width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 110px - var(--pvh));overflow:auto;border-radius:20px;background:#fff;color:#0d1b4a;box-shadow:0 14px 40px rgba(13,27,74,.35);border:2px solid #0d1b4a}
+html #a11y-root .a11y-panel[hidden]{display:none}
+html #a11y-root .a11y-head-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0d1b4a;color:#fff;font-size:18px}
+html #a11y-root .a11y-x{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+html #a11y-root .a11y-body{padding:14px 16px 16px}
+html #a11y-root .a11y-zrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+html #a11y-root .a11y-z{flex:none;min-width:64px;height:48px;margin:0;padding:0 12px;border:2px solid #0d1b4a;border-radius:12px;background:#fff;color:#0d1b4a;font:800 20px/1 'Heebo',Arial,sans-serif;cursor:pointer}
+html #a11y-root .a11y-zv{flex:1;text-align:center;font-weight:800;font-size:17px}
+html #a11y-root .a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html #a11y-root .a11y-opt{min-height:52px;margin:0;padding:6px 8px;border:2px solid #0d1b4a;border-radius:12px;background:#fff;color:#0d1b4a;font:700 15px/1.2 'Heebo',Arial,sans-serif;cursor:pointer;text-align:center}
+html #a11y-root .a11y-opt[aria-pressed=true]{background:#0d1b4a;color:#fff}
+html #a11y-root .a11y-reset{display:block;width:100%;min-height:48px;margin:12px 0 8px;padding:0 12px;border:2px solid #9b0b54;border-radius:12px;background:#fff;color:#9b0b54;font:800 16px/1 'Heebo',Arial,sans-serif;cursor:pointer}
+html #a11y-root .a11y-stmt{display:block;text-align:center;padding:8px;color:#0d1b4a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html #pv-bar{position:fixed;z-index:2147482990;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:14px 20px;background:#fff;color:#0d1b4a;border-top:3px solid #c80f6d;box-shadow:0 -8px 24px rgba(13,27,74,.18);direction:rtl;font:500 15px/1.5 'Heebo','Assistant',Arial,sans-serif;box-sizing:border-box}
+html #pv-bar .pv-t{flex:1 1 420px;max-width:860px}
+html #pv-bar strong{display:block;font-size:18px;font-weight:800;color:#9b0b54}
+html #pv-bar p{margin:2px 0 0;color:#25264d}
+html #pv-bar a{color:#7c0a45;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html #pv-bar .pv-ok{flex:none;min-height:46px;padding:0 28px;border:0;border-radius:999px;background:linear-gradient(180deg,#d6157b,#a30b59);color:#fff;font:800 16px/1 'Heebo',Arial,sans-serif;cursor:pointer}
+html #pv-bar button:focus-visible,html #pv-bar a:focus-visible{outline:3px solid #0d1b4a;outline-offset:2px}
+html body .gh-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:0 0 6px;padding:0;direction:rtl;font:700 15px/1.5 'Heebo','Assistant',Arial,sans-serif}
+html body .gh-legal a{display:inline-block;padding:8px 4px;color:#7c0a45;text-decoration:underline;text-underline-offset:3px}
+html body .gh-legal-f{margin:0;padding:22px 16px 30px;text-align:center;direction:rtl;background:#fdeaf1;color:#25264d;font:500 14px/1.5 'Heebo','Assistant',Arial,sans-serif}
+html body .gh-legal-f p{margin:0}
+@media(max-width:520px){html #pv-bar{padding:10px 14px 12px;gap:8px;font-size:14px}html #pv-bar strong{font-size:16px}html #pv-bar .pv-ok{width:100%;min-height:42px}html #a11y-root .a11y-body{padding:12px}html #a11y-root .a11y-fab{width:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){html #a11y-root *{transition:none!important}}
+
 </style>
 <div class="bracha-landing gh-site"><header class="elementor-element e-con-full b-header bracha-golden-header e-flex e-con e-child"><div class="elementor-element e-con-full gh-clip e-flex e-con e-child"><div class="elementor-element gh-corner elementor-widget elementor-widget-image"><img src="https://bracha.unitor.co.il/wp-content/uploads/2026/12/bracha-gold-corner.webp" width="520" height="222" alt="" decoding="async"></div></div><div class="elementor-element e-con-full b-header-logo gh-logo e-flex e-con e-child"><div class="elementor-element b-logo-img elementor-widget elementor-widget-image"><a href="/" aria-label="ברכה ברנס – לעמוד הבית"><img src="https://bracha.unitor.co.il/wp-content/uploads/2026/12/bracha-n-logo.webp" width="360" height="271" alt="ברכה ברנס" decoding="async"></a></div></div><div class="elementor-element gh-burger-w elementor-widget elementor-widget-html"><button class="gh-burger" type="button" aria-expanded="false" aria-controls="gh-menu" aria-label="פתיחת תפריט"><span></span><span></span><span></span></button></div><div class="elementor-element gh-nav-w elementor-widget elementor-widget-html"><nav class="gh-menu" id="gh-menu" aria-label="תפריט ראשי"><a href="/#top" tabindex="-1">בית</a><a href="/#about" tabindex="-1">עליי</a><a href="/#services" tabindex="-1">תוכניות ומוצרים</a><a href="/#reviews" tabindex="-1">המלצות</a><a href="/#contact" tabindex="-1">צור קשר</a></nav></div><div class="elementor-element gh-wa elementor-widget elementor-widget-button"><a class="elementor-button elementor-button-link elementor-size-sm" href="https://wa.link/2qo7tw" target="_blank" rel="nofollow noopener" data-gh-wa><span class="elementor-button-content-wrapper"><span class="elementor-button-icon"><svg aria-hidden="true" class="e-font-icon-svg e-fab-whatsapp" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></span><span class="elementor-button-text">צור קשר</span></span></a></div><a class="gh-cart" href="/cart/" data-gh-cart><span class="gh-cart-sr">עגלת הקניות</span><span class="gh-cart-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1l1.6-6.7H6"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17.5" cy="20" r="1.5"/></svg><b class="gh-cart-n" hidden></b></span><span class="gh-cart-t" aria-hidden="true" hidden><bdi></bdi></span></a></header></div><div class="gh-space" aria-hidden="true"></div>
 <script>
@@ -309,6 +358,121 @@ html body .bracha-landing .bracha-golden-header .gh-wa .elementor-button:active{
       }
     }
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+(function(){
+  var KEY = 'bp-a11y-v1', PKEY = 'bp-privacy-ok-v1', A11Y_URL = '/accessibility/', PRIV_URL = '/privacy-policy/';
+  var root = document.documentElement;
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function(k, v){ try { window.localStorage.setItem(k, v); } catch (e) { return; } }
+  };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function mk(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function icon(paths, size){
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size);
+    s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false');
+    paths.forEach(function(d){ var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); s.appendChild(p); });
+    return s;
+  }
+  var FEATURES = [
+    { id: 'contrast', cls: 'a11y-contrast', label: 'ניגודיות גבוהה' },
+    { id: 'invert', cls: 'a11y-invert', label: 'ניגודיות הפוכה' },
+    { id: 'gray', cls: 'a11y-gray', label: 'גווני אפור' },
+    { id: 'links', cls: 'a11y-links', label: 'הדגשת קישורים' },
+    { id: 'head', cls: 'a11y-head', label: 'הדגשת כותרות' },
+    { id: 'font', cls: 'a11y-font', label: 'גופן קריא' },
+    { id: 'space', cls: 'a11y-space', label: 'ריווח טקסט' },
+    { id: 'noanim', cls: 'a11y-noanim', label: 'עצירת אנימציות' },
+    { id: 'cursor', cls: 'a11y-cursor', label: 'סמן גדול' }
+  ];
+  var ZOOMS = [1, 1.1, 1.2, 1.35, 1.5];
+  var state = { z: 0, on: {} };
+  try { var saved = JSON.parse(store.get(KEY) || '{}'); if (saved.z > 0) { if (saved.z < ZOOMS.length) state.z = saved.z; } if (saved.on) state.on = saved.on; } catch (e) { state = { z: 0, on: {} }; }
+  var buttons = {}, zoomOut;
+  function apply(){
+    FEATURES.forEach(function(f){ var on = state.on[f.id] === true; root.classList.toggle(f.cls, on); if (buttons[f.id]) buttons[f.id].setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    root.style.setProperty('--az', String(ZOOMS[state.z]));
+    root.classList.toggle('a11y-zoom', state.z > 0);
+    if (zoomOut) zoomOut.textContent = state.z === 0 ? 'רגיל' : Math.round(ZOOMS[state.z] * 100) + '%';
+    store.set(KEY, JSON.stringify(state));
+  }
+  apply();
+
+  function build(){
+    if (document.getElementById('a11y-root')) return;
+    var wrap = mk('div'); wrap.id = 'a11y-root';
+    var btn = mk('button', 'a11y-fab'); btn.type = 'button'; btn.id = 'a11y-btn';
+    btn.setAttribute('aria-label', 'תפריט נגישות'); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'a11y-panel');
+    btn.appendChild(icon(['M12 5.2a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8Z', 'M4.5 7.6c2.4.9 4.9 1.3 7.5 1.3s5.1-.4 7.5-1.3', 'M12 8.9v5.1', 'M12 14l-3.2 7M12 14l3.2 7'], 30));
+    var panel = mk('div', 'a11y-panel'); panel.id = 'a11y-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'תפריט נגישות'); panel.hidden = true;
+    var head = mk('div', 'a11y-head-bar'); head.appendChild(mk('strong', '', 'תפריט נגישות'));
+    var close = mk('button', 'a11y-x'); close.type = 'button'; close.setAttribute('aria-label', 'סגירת תפריט הנגישות'); close.appendChild(icon(['M6 6l12 12M18 6 6 18'], 20)); head.appendChild(close);
+    panel.appendChild(head);
+    var body = mk('div', 'a11y-body');
+    var zrow = mk('div', 'a11y-zrow'); zrow.setAttribute('role', 'group'); zrow.setAttribute('aria-label', 'גודל טקסט');
+    var zminus = mk('button', 'a11y-z', 'א−'); zminus.type = 'button'; zminus.setAttribute('aria-label', 'הקטנת טקסט');
+    zoomOut = mk('span', 'a11y-zv'); zoomOut.setAttribute('role', 'status'); zoomOut.setAttribute('aria-live', 'polite');
+    var zplus = mk('button', 'a11y-z', 'א+'); zplus.type = 'button'; zplus.setAttribute('aria-label', 'הגדלת טקסט');
+    zminus.addEventListener('click', function(){ if (state.z > 0) { state.z -= 1; apply(); } });
+    zplus.addEventListener('click', function(){ if (state.z < ZOOMS.length - 1) { state.z += 1; apply(); } });
+    zrow.appendChild(zplus); zrow.appendChild(zoomOut); zrow.appendChild(zminus);
+    body.appendChild(zrow);
+    var grid = mk('div', 'a11y-grid');
+    FEATURES.forEach(function(f){
+      var b = mk('button', 'a11y-opt', f.label); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ state.on[f.id] = state.on[f.id] !== true; apply(); });
+      buttons[f.id] = b; grid.appendChild(b);
+    });
+    body.appendChild(grid);
+    var reset = mk('button', 'a11y-reset', 'איפוס הגדרות'); reset.type = 'button';
+    reset.addEventListener('click', function(){ state = { z: 0, on: {} }; apply(); });
+    body.appendChild(reset);
+    var st = mk('a', 'a11y-stmt', 'הצהרת נגישות'); st.href = A11Y_URL; body.appendChild(st);
+    panel.appendChild(body);
+    wrap.appendChild(btn); wrap.appendChild(panel);
+    root.appendChild(wrap);
+    apply();
+    function setOpen(o){ panel.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { zplus.focus(); } }
+    btn.addEventListener('click', function(){ setOpen(panel.hidden); });
+    close.addEventListener('click', function(){ setOpen(false); btn.focus(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (!panel.hidden) { setOpen(false); btn.focus(); } } });
+    document.addEventListener('click', function(e){ if (!panel.hidden) { if (!wrap.contains(e.target)) setOpen(false); } });
+  }
+
+  function legal(){
+    if (document.querySelector('.gh-legal')) return;
+    var nav = mk('nav', 'gh-legal'); nav.setAttribute('aria-label', 'קישורים משפטיים');
+    var a1 = mk('a', '', 'הצהרת נגישות'); a1.href = A11Y_URL;
+    var a2 = mk('a', '', 'מדיניות פרטיות'); a2.href = PRIV_URL;
+    nav.appendChild(a1); nav.appendChild(a2);
+    var foot = document.querySelector('.bh-foot');
+    if (foot) { foot.insertBefore(nav, foot.firstChild); return; }
+    var f = mk('footer', 'gh-legal-f'); f.appendChild(nav); f.appendChild(mk('p', '', '© ברכה ברנס | כל הזכויות שמורות'));
+    document.body.appendChild(f);
+  }
+
+  function privacy(){
+    if (store.get(PKEY) === '1') return;
+    if (document.getElementById('pv-bar')) return;
+    var bar = mk('div', 'pv-bar'); bar.id = 'pv-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'הודעת פרטיות');
+    var t = mk('div', 'pv-t');
+    t.appendChild(mk('strong', '', 'הפרטיות שלך חשובה לנו'));
+    var p = mk('p', '', 'אנחנו משתמשים רק בעוגיות הנחוצות לתפעול האתר, ואוספים מידע אישי רק לצורך הזמנה או פנייה. ');
+    var a = mk('a', '', 'למדיניות הפרטיות'); a.href = PRIV_URL; p.appendChild(a);
+    t.appendChild(p);
+    var ok = mk('button', 'pv-ok', 'הבנתי'); ok.type = 'button';
+    ok.addEventListener('click', function(){ store.set(PKEY, '1'); bar.remove(); root.style.removeProperty('--pvh'); root.classList.remove('pv-on'); var b = document.getElementById('a11y-btn'); if (b) b.focus(); });
+    bar.appendChild(t); bar.appendChild(ok);
+    document.body.appendChild(bar);
+    root.classList.add('pv-on');
+    var size = function(){ root.style.setProperty('--pvh', bar.offsetHeight + 'px'); };
+    size(); window.addEventListener('resize', size);
+  }
+
+  function init(){ build(); legal(); privacy(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
