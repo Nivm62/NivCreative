@@ -1,0 +1,194 @@
+/* Bracha checkout page (mockup of 2026-12-07). Added on top of ../cart/cart.css (same tokens and components: .bk-*), so every rule here starts with .bcart
+   and build_checkout.py prefixes it with "html body". Palette from the mockup: cards #fdf2f6 -> #fbe8ef, inputs #fffbfb, selected pill #fbd8ee / #e31677,
+   green discount #08a10b, trust tiles #f3e1f9 / #e7f6f0 / #fcf0ea. */
+
+/* ---- section cards ---- */
+.bcart .bco-card{position:relative;min-width:0;padding:12px 12px 14px;border-radius:24px;background:linear-gradient(180deg,#fdf2f6,#fbe8ef);border:1px solid #f6dde6;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(214,150,170,.14)}
+.bcart .bco-h{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:800 16px/1.2 var(--ff);color:#1c0033}
+.bcart .bco-h svg{flex:none;width:24px;height:24px;color:#350050;stroke-width:1.5}
+.bcart .bco-h small{font-size:1em;font-weight:500}
+.bcart .bco-ih{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:0 0 6px;padding:6px 16px 6px 14px;border-radius:999px;background:linear-gradient(180deg,#fff2f7,#fbdeec);border:1px solid #f6cfdf;font:800 15px/1.2 var(--ff);color:#20003e}
+.bcart .bco-ih svg{flex:none;width:24px;height:24px;color:#d11f78;stroke-width:1.7}
+.bcart .bco-ih .n{font-weight:500}
+
+/* ---- order summary rows (the cart item parts, laid out compactly) ---- */
+.bcart .bco-list{display:flex;flex-direction:column}
+.bcart .bco-list .bk-row+.bk-row{margin-top:8px;padding-top:8px;border-top:1px solid #f1d3dc}
+.bcart .bco-it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"img nm del" "qty qty pr";gap:6px 10px;align-items:center}
+.bcart .bco-it .bk-img{grid-area:img;width:64px;padding:2px;border-radius:12px;align-self:center}
+.bcart .bco-it .bk-img img{border-radius:9px}
+.bcart .bco-nm{grid-area:nm;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.bcart .bco-nm .bk-name{margin:0;padding:0}
+.bcart .bco-nm .bk-chip{margin:0}
+.bcart .bco-it .bk-name{font-size:16px}
+.bcart .bco-it .bk-chip{min-height:20px;padding:2px 8px;font-size:12px}
+.bcart .bco-it .bk-chip svg{width:14px;height:14px}
+.bcart .bco-it .bk-qty{grid-area:qty;justify-self:start}
+.bcart .bco-it .bk-del{grid-area:del;align-self:start;justify-self:end}
+.bcart .bco-pr{grid-area:pr;justify-self:end;padding-inline-end:2px}
+.bcart .bco-it .bk-price::before{top:-16px;right:-3px;width:20px;height:17px}
+
+/* ---- form fields: a white pill, the icon on the right and the label as an always-visible placeholder ---- */
+.bcart .bco-row{display:grid;gap:10px;min-width:0}
+.bcart .bco-cust,.bcart .bco-a1,.bcart .bco-a2{grid-template-columns:minmax(0,1fr)}
+.bcart .bco-f{position:relative;min-width:0;scroll-margin-top:140px}
+.bcart .bco-f input{display:block;width:100%;height:46px;margin:0;padding:0 44px 0 14px;border:1.5px solid #efdfe8;border-radius:999px;background:#fffbfb;box-shadow:inset 0 1px 2px rgba(190,140,160,.12),0 2px 6px rgba(214,150,170,.10);
+ font:500 16px/1.2 var(--ff);color:#1c0033;text-align:right;direction:rtl;appearance:none;-webkit-appearance:none;transition:border-color .16s ease-out,box-shadow .16s ease-out}
+.bcart .bco-f input[type=email],.bcart .bco-f input[type=tel]{direction:ltr}
+.bcart .bco-f input:focus{outline:none;border-color:#e31677;box-shadow:0 0 0 3px rgba(227,22,119,.16)}
+.bcart .bco-f.bad input{border-color:#d6324f;box-shadow:0 0 0 3px rgba(214,50,79,.12)}
+.bcart .bco-f>svg{position:absolute;right:14px;top:23px;width:22px;height:22px;margin-top:-11px;color:#6e1450;stroke-width:1.5;pointer-events:none}
+.bcart .bco-ph{position:absolute;right:44px;top:23px;margin-top:-9px;max-width:calc(100% - 54px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;font:500 15.5px/18px var(--ff);color:#5d577d;transition:opacity .12s ease-out}
+.bcart .bco-ph b{margin-inline-start:4px;color:#e10d6d;font-weight:800}
+.bcart .bco-ph .ls{display:none}
+@media (max-width:399px){.bcart .bco-ph .lf{display:none}.bcart .bco-ph .ls{display:inline}}
+.bcart .bco-f.has-v .bco-ph,.bcart .bco-f input:-webkit-autofill~.bco-ph{opacity:0}
+.bcart .bco-f.sm input{padding-right:34px;padding-left:8px}
+.bcart .bco-f.sm>svg{right:10px;width:18px;height:18px;margin-top:-9px}
+.bcart .bco-f.sm .bco-ph{right:34px;max-width:calc(100% - 38px);font-size:13px}
+.bcart .bco-err{display:block;margin:4px 16px 0;font:600 12.5px/1.3 var(--ff);color:#c2183b}
+.bcart .bco-err:empty{display:none}
+
+/* ---- payment methods: pills sized by their content, three in a row when they fit ---- */
+.bcart .bco-pays{display:flex;flex-wrap:wrap;gap:8px}
+.bcart .bco-pm{position:relative;flex:1 1 auto;display:flex;align-items:center;gap:5px;min-height:46px;margin:0;padding:5px 8px;border-radius:999px;border:1.5px solid #eadfe3;color:#1c0033;cursor:pointer;
+ background:linear-gradient(180deg,#fffcfa,#fdf6f3);box-shadow:0 3px 8px rgba(214,150,150,.12);transition:border-color .16s ease-out,background-color .16s ease-out,box-shadow .16s ease-out}
+.bcart .bco-pm.is-on{border-color:#e31677;background:linear-gradient(180deg,#fde8f4,#fbd8ee);box-shadow:0 3px 10px rgba(227,22,119,.16)}
+.bcart .bco-pm input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bcart .bco-pm:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:2px}
+.bcart .bco-pm .bk-radio{width:18px;height:18px;border-width:1.5px}
+.bcart .bco-pm .bk-radio svg{width:11px;height:11px}
+.bcart .bco-pm.is-on .bk-radio{background:#d2307f;border-color:#d2307f}
+.bcart .bco-pm.is-on .bk-radio svg{opacity:1}
+.bcart .bco-pm .ic{flex:none;width:22px;height:22px;color:#580050;stroke-width:1.5}
+.bcart .bco-pm .t{width:min-content;min-width:0;font:800 12.5px/1.2 var(--ff);color:#1c0033}
+.bcart .bco-bit{font:800 22px/1 var(--ff);letter-spacing:-.5px;color:#161c34;direction:ltr}
+.bcart .bco-bit i{font-style:normal;color:#1fb7bd}
+.bcart .bco-pm.is-off{cursor:not-allowed;opacity:.62;box-shadow:none}
+.bcart .bco-pm.is-off input{cursor:not-allowed}
+.bcart .bco-soon{display:block;margin-top:10px;padding:9px 14px;border-radius:16px;background:#fff7e6;border:1px solid #f0d28f;color:#6b4a00;font:600 13.5px/1.45 var(--ff)}
+.bcart .bco-soon a{text-decoration:underline;font-weight:800}
+
+/* ---- notes + coupon: one row each (the heading above on phones) ---- */
+.bcart .bco-line{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}
+.bcart .bco-line .bco-h{margin:0}
+.bcart .bco-line .bco-f input{height:44px;padding-right:16px}
+.bcart .bco-line .bco-ph{right:16px;top:22px;max-width:calc(100% - 28px)}
+.bcart .bco-cp{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.bcart .bco-cp .bco-h{grid-column:1/-1}
+.bcart .bco-apply{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px;border-radius:999px;border:1.5px solid #ee2188;
+ background:linear-gradient(180deg,#fff0f8,#fed6ef);color:#2c004b;font:800 14px/1.2 var(--ff);white-space:nowrap;transition:transform .16s ease-out,box-shadow .16s ease-out}
+.bcart .bco-apply svg{width:15px;height:15px;stroke-width:2.2}
+.bcart .bco-apply[disabled]{opacity:.6;cursor:default}
+.bcart .bco-applied{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.bcart .bco-applied:empty{display:none}
+.bcart .bco-code{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 6px 3px 12px;border-radius:999px;background:#e5f7e8;border:1px solid #9ad6a3;color:#0b6a1c;font:700 13px/1.2 var(--ff)}
+.bcart .bco-code button{position:relative;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(11,106,28,.12);color:#0b6a1c}
+.bcart .bco-code button::before{content:"";position:absolute;inset:-8px}
+.bcart .bco-code svg{width:12px;height:12px;stroke-width:2.6}
+.bcart .bco-cmsg{display:block;grid-column:1/-1;padding-inline:4px;font:600 12.5px/1.35 var(--ff);color:#c2183b}
+.bcart .bco-cmsg.ok{color:#0b6a1c}
+.bcart .bco-cmsg:empty{display:none}
+
+/* ---- delivery pills keep one line here ---- */
+.bcart.bco .bk-opt{min-height:46px}
+.bcart.bco .bk-opt .t{font-size:14.5px;white-space:nowrap}
+.bcart.bco .bk-opt .ic{width:26px;height:26px}
+
+/* ---- totals (discount row), the pay button, trust tiles ---- */
+.bcart .bk-r.is-disc dt{color:#08a10b;font-weight:500}
+.bcart .bk-r.is-disc dd{color:#08a10b}
+.bcart .bco-pay{width:auto;border:0;font-family:var(--ff);cursor:pointer;-webkit-appearance:none;appearance:none}
+.bcart .bco-pay[disabled]{cursor:not-allowed;background:linear-gradient(180deg,#e7bfd0,#d7a3ba);box-shadow:none}
+.bcart .bco-pay.is-loading{cursor:progress}
+.bcart .bco-pay.is-loading svg{animation:bco-spin 1s linear infinite}
+@keyframes bco-spin{to{transform:rotate(360deg)}}
+.bcart .bco-paynote{padding-inline:6px;text-align:center;font:500 13.5px/1.5 var(--ff);color:var(--ink)}
+.bcart .bco-paynote a{font-weight:800;text-decoration:underline;color:var(--plum)}
+.bcart .bco-trust{background:none;border:0;box-shadow:none;padding:0;gap:12px}
+.bcart .bco-trust .bk-tr{white-space:normal;min-height:54px;padding:6px 5px;gap:3px;font-size:11.5px;box-shadow:0 3px 10px rgba(214,150,170,.16),inset 0 1px 0 rgba(255,255,255,.7)}
+.bcart .bco-trust .bk-tr svg{width:22px;height:22px}
+.bcart .bco-trust .bk-tr:not(:last-child)::after{left:-7px}
+
+@media (hover:hover) and (pointer:fine){
+ .bcart .bco-apply:not([disabled]):hover{transform:translateY(-1px);box-shadow:0 6px 12px rgba(227,22,119,.2)}
+ .bcart .bco-pm:not(.is-on):not(.is-off):hover{border-color:#e9a3c4}
+ .bcart .bco-pay:not([disabled]):hover{transform:translateY(-1px)}
+}
+.bcart .bco-apply:not([disabled]):active{transform:scale(.97)}
+
+/* ---- 360px+: city | street and house | apartment | zip stay side by side like the mockup ---- */
+@media (min-width:360px){
+ .bcart .bco-cust{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .bcart .bco-cust .bco-f:nth-child(3){grid-column:1/-1}
+ .bcart .bco-a1{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .bcart .bco-a2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr)}
+}
+/* ---- 480px+: notes and coupon in one row ---- */
+@media (min-width:480px){
+ .bcart .bco-pm{padding:6px 12px;gap:8px}
+ .bcart .bco-pm .t{width:auto;font-size:14px}
+ .bcart .bco-pm .bk-radio{width:20px;height:20px}
+ .bcart .bco-pm .ic{width:24px;height:24px}
+ .bcart .bco-bit{font-size:25px}
+ .bcart .bco-trust .bk-tr{font-size:13px;padding:8px 10px;gap:7px;min-height:62px}
+ .bcart .bco-trust .bk-tr svg{width:27px;height:27px}
+ .bcart .bco-line{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+ .bcart .bco-line.bco-cp{grid-template-columns:auto minmax(0,1fr) auto}
+ .bcart .bco-cp .bco-h{grid-column:auto}
+}
+/* ---- 560px+: one line per product like the mockup ---- */
+@media (min-width:560px){
+ .bcart .bco-it{grid-template-columns:84px minmax(0,1fr) auto auto auto;grid-template-areas:"img nm qty pr del";gap:10px 14px}
+ .bcart .bco-it .bk-img{width:84px}
+ .bcart .bco-it .bk-qty{justify-self:center;position:relative}
+ .bcart .bco-it .bk-qty::before{content:"";position:absolute;right:-9px;top:-8px;bottom:-8px;width:1px;background:#e2c4cf}
+ .bcart .bco-it .bk-del{align-self:center}
+ .bcart .bco-pr{padding-top:18px}
+ .bcart .bco-it .bk-name{font-size:19px}
+ .bcart .bco-it .bk-chip{font-size:13px}
+ .bcart .bco-ih{font-size:16px}
+}
+/* ---- 640px+: customer details in one row, roomier fields ---- */
+@media (min-width:640px){
+ .bcart .bco-cust{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bcart .bco-cust .bco-f:nth-child(3){grid-column:auto}
+ .bcart .bco-card{padding:14px 16px 16px;border-radius:26px}
+ .bcart .bco-h{font-size:19px}
+ .bcart .bco-h svg{width:28px;height:28px}
+ .bcart .bco-line{padding:12px 16px}
+ .bcart .bco-f.sm input{padding-right:44px;padding-left:14px}
+ .bcart .bco-f.sm>svg{right:14px;width:22px;height:22px;margin-top:-11px}
+ .bcart .bco-f.sm .bco-ph{right:44px;max-width:calc(100% - 54px);font-size:15.5px}
+}
+/* ---- 1024px+: forms on the right, a sticky summary on the left ---- */
+@media (min-width:1024px){
+ .bcart .bk-grid.bco-grid{grid-template-columns:minmax(0,1fr) 420px}
+ .bcart .bco-line.bco-cp{grid-template-columns:minmax(0,1fr) auto}
+ .bcart .bco-cp .bco-h{grid-column:1/-1}
+ .bcart .bco-trust{grid-column:1/-1;gap:16px}
+ .bcart .bco-trust .bk-tr{min-height:78px;font-size:16px;justify-content:center}
+ .bcart .bco-trust .bk-tr:not(:last-child)::after{left:-9.5px}
+ .bcart .bco-it{grid-template-columns:96px minmax(0,1fr) auto auto auto}
+ .bcart .bco-it .bk-img{width:96px}
+ .bcart .bco-it .bk-name{font-size:21px}
+ .bcart .bco-pm .t{font-size:15px}
+ .bcart .bco-pm{min-height:56px;padding-inline:14px}
+ .bcart .bco-f input{height:52px;font-size:17px}
+ .bcart .bco-f>svg{top:26px}
+ .bcart .bco-ph{top:26px;font-size:16.5px}
+ .bcart .bco-line .bco-f input{height:48px}
+ .bcart .bco-line .bco-ph{top:24px}
+}
+@media (max-width:380px){
+ .bcart .bco-card{padding:10px 10px 12px;border-radius:22px}
+ .bcart .bco-it{grid-template-columns:64px minmax(0,1fr) auto}
+ .bcart .bco-it .bk-img{width:64px}
+ .bcart .bco-it .bk-name{font-size:16px}
+ .bcart .bco-pm{padding-inline:8px;gap:4px}
+ .bcart .bco-pm .t{font-size:12.5px}
+ .bcart .bco-pm .ic{width:20px;height:20px}
+}
+@media (max-width:359px){
+ .bcart .bco-a2{grid-template-columns:minmax(0,1fr)}
+}

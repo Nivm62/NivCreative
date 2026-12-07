@@ -57,11 +57,12 @@ def walk(css):
     return '\n'.join(out)
 def prefixed_css(css): return walk(re.sub(r'/\*.*?\*/', '', css, flags=re.S))
 
-# WooCommerce prints "“X” has been added to your cart" (English) after the redirect from a product page: the cart itself is the confirmation
+# WooCommerce prints English notices: "“X” has been added to your cart" after the redirect from a product page (the cart itself is the confirmation) and
+# "Checkout is not available whilst your cart is empty" when an empty cart is sent from /checkout/ to /cart/ (the cart says it is empty). Errors stay visible.
 NOTICES = ('html body{background:#fdf3f0}'
            'html body main.bcart-main>*{margin-block:0!important}'
-           'html body main.bcart-main .woocommerce-message,html body main.bcart-main .wc-block-components-notice-banner.is-success{display:none}'
-           'html body main.bcart-main .wc-block-store-notices:not(:has(.wc-block-components-notice-banner:not(.is-success),.woocommerce-error,.woocommerce-info)){display:none}'
+           'html body main.bcart-main .woocommerce-message,html body main.bcart-main .woocommerce-info,html body main.bcart-main .wc-block-components-notice-banner.is-success,html body main.bcart-main .wc-block-components-notice-banner.is-info{display:none}'
+           'html body main.bcart-main .wc-block-store-notices:not(:has(.wc-block-components-notice-banner:not(.is-success):not(.is-info),.woocommerce-error)){display:none}'
            'html body main.bcart-main .wc-block-store-notices{max-width:1120px;margin-inline:auto!important;padding:12px 14px 0}')
 
 def read(name): return open(os.path.join(HERE, name), encoding='utf-8').read()
