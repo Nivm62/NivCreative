@@ -1,0 +1,255 @@
+<!-- wp:html -->
+<style id="bs-css">
+html body .bshop{--navy:#0d1b4a;--ink:#25264d;--teal:#0b8f85;--rasp:#9b0b54;--rasp2:#7c0a45;--mag:#c80f6d;--pink:#ee3d97;
+ --ff:'Heebo','Assistant',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+ position:relative;display:block;margin:0!important;padding:0 0 4px;direction:rtl;text-align:right;color:var(--ink);font:500 16px/1.55 var(--ff);overflow-x:clip;
+ background:radial-gradient(70% 18% at 100% 28%,rgba(246,184,216,.34) 0,rgba(246,184,216,0) 70%),radial-gradient(70% 16% at 0 62%,rgba(244,196,226,.3) 0,rgba(244,196,226,0) 70%),linear-gradient(180deg,#fdeaf1 0,#fff5f7 30%,#fff6f7 62%,#fdeaf1 100%);
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%}
+html body .bshop *,html body .bshop *::before,html body .bshop *::after{box-sizing:border-box}
+html body .bshop :where(h1,h2,h3,p,ul,li,figure){margin:0;padding:0}
+html body .bshop :where(ul){list-style:none}
+html body .bshop a{color:inherit;text-decoration:none}
+html body .bshop img{display:block;max-width:none;height:auto}
+html body .bshop svg{display:block}
+html body .bshop :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+html body .bshop .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+html body .bshop .bs-sprite{position:absolute;width:0;height:0;overflow:hidden}
+html body .bshop .bs-ic{display:block;flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body .bshop .bs-ic-fill{fill:currentColor;stroke:none}
+html body .bshop .bs-head{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:1120px;margin:0 auto;padding:18px 14px 14px;text-align:center}
+html body .bshop .bs-h1{display:flex;align-items:center;justify-content:center;gap:9px;font:800 clamp(25px,7vw,40px)/1.15 var(--ff);color:var(--rasp);text-wrap:balance}
+html body .bshop .bs-orn{width:26px;height:24px;flex:none;color:var(--pink);fill:none;stroke:currentColor}
+html body .bshop .bs-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 18px 7px 8px;border-radius:999px;color:#0d3b47;font:700 clamp(13.5px,3.8vw,18px)/1.3 var(--ff);background:linear-gradient(180deg,#d9f5ee,#c4ece1);box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(40,160,150,.18)}
+html body .bshop .bs-pill .bs-ic{width:30px;height:30px;padding:6px;border-radius:50%;background:#fff;color:#0d7a70}
+html body .bshop .bs-books{order:-1;width:92px;height:auto;filter:drop-shadow(0 5px 7px rgba(138,61,112,.16))}
+html body .bshop .bs-list{max-width:1120px;margin:0 auto;padding:6px 12px 16px}
+html body .bshop .bs-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+html body .bshop .bs-card{position:relative;flex:0 0 calc(50% - 6px);display:flex;flex-direction:column;gap:8px;min-width:0;padding:10px 10px 12px;border-radius:24px;background:linear-gradient(180deg,#fff,#fff8f8);border:1px solid #fff;box-shadow:0 10px 24px rgba(200,120,150,.17);transition:transform .18s ease,box-shadow .18s ease}
+html body .bshop .bs-card:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(200,120,150,.25)}
+html body .bshop .bs-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:5px 6px 5px 8px;border-radius:999px}
+html body .bshop .bs-t h3{flex:1;min-width:0;font:800 clamp(14px,3.9vw,18px)/1.18 var(--ff);color:var(--navy);text-wrap:balance}
+html body .bshop .bs-tl{color:inherit}
+html body .bshop .bs-tl::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+html body .bshop .bs-ico{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%}
+html body .bshop .bs-ico .bs-ic{width:19px;height:19px;stroke-width:1.8}
+html body .bshop .bs-mint .bs-t{background:#cdf1e8}
+html body .bshop .bs-mint .bs-ico{background:#ebfbf6;color:#0d6b62}
+html body .bshop .bs-lav .bs-t{background:#e4dcfa}
+html body .bshop .bs-lav .bs-ico{background:#f4f0ff;color:#4c2f8f}
+html body .bshop .bs-pink .bs-t{background:#f9d6e7}
+html body .bshop .bs-pink .bs-ico{background:#fdeff6;color:#a01a60}
+html body .bshop .bs-d{padding:0 6px;font:500 clamp(13.5px,3.7vw,16.5px)/1.4 var(--ff);color:#2f3158}
+html body .bshop .bs-dl{display:block}
+html body .bshop .bs-img{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#fff,#fbeef0);border:1px solid #f4dde0}
+html body .bshop .bs-img img{width:100%;height:100%;object-fit:contain}
+html body .bshop .bs-p{align-self:center;display:inline-flex;align-items:baseline;gap:7px;padding:5px 18px;border-radius:999px;background:#fde3ee;color:#3a3560}
+html body .bshop .bs-p .l{font:500 clamp(13px,3.6vw,15.5px)/1.2 var(--ff)}
+html body .bshop .bs-p strong{font:800 clamp(18px,5.2vw,23px)/1.1 var(--ff);color:var(--navy)}
+html body .bshop .bs-b{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:999px;color:#fff;font:800 clamp(15px,4.2vw,18px)/1 var(--ff);background:linear-gradient(180deg,#e0207f,#b30d62);box-shadow:0 8px 16px rgba(176,15,100,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+html body .bshop .bs-b .bs-ic{width:1.3em;height:1.3em}
+html body .bshop .bs-card.is-out .bs-b{background:linear-gradient(180deg,#b9a8b4,#9c8b97);box-shadow:none}
+html body .bshop .bs-sk{flex:0 0 calc(50% - 6px);height:300px;border-radius:24px;background:linear-gradient(100deg,#f6e4ea 30%,#fbeff2 50%,#f6e4ea 70%) 0 0/200% 100%;animation:bs-sh 1.3s linear infinite}
+@keyframes bs-sh{to{background-position:-200% 0}}
+html body .bshop .bs-note{max-width:560px;margin:16px auto;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid #f4dde0;text-align:center;font:600 16px/1.5 var(--ff);color:var(--navy)}
+html body .bshop .bs-note a{color:var(--rasp2);text-decoration:underline;text-underline-offset:3px}
+html body .bshop .bs-contact{max-width:760px;margin:0 auto;padding:10px 12px 8px}
+html body .bshop .bs-contact-in{padding:24px 18px 14px;border-radius:30px;background:linear-gradient(180deg,#fffcfc,#fff6f8);border:1px solid #fff;box-shadow:0 10px 26px rgba(214,128,170,.2);text-align:center}
+html body .bshop .bs-brand{font:800 clamp(24px,6.8vw,34px)/1.15 var(--ff);color:var(--navy)}
+html body .bshop .bs-role{margin-top:4px;font:700 clamp(14.5px,4vw,18px)/1.35 var(--ff);color:var(--teal)}
+html body .bshop .bs-ask{margin-top:14px;font:800 clamp(16px,4.4vw,20px)/1.3 var(--ff);color:var(--navy)}
+html body .bshop .bs-call{display:inline-flex;align-items:center;justify-content:center;gap:11px;margin-top:10px;min-height:58px;padding:0 30px;border-radius:999px;color:#fff;font:800 clamp(21px,6vw,26px)/1 var(--ff);letter-spacing:.01em;background:linear-gradient(180deg,#e0207f,#b30d62);box-shadow:0 10px 20px rgba(176,15,100,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+html body .bshop .bs-call .bs-ic{width:1.15em;height:1.15em}
+html body .bshop .bs-terms{display:flex;flex-direction:column;margin-top:18px;border-top:2px dashed #f3c4d7}
+html body .bshop .bs-terms li{display:flex;align-items:center;gap:13px;padding:12px 4px;border-bottom:2px dashed #f3c4d7;text-align:right;font:500 clamp(14px,3.8vw,17px)/1.4 var(--ff);color:#2f3158}
+html body .bshop .bs-terms .bs-ic{width:28px;height:28px;color:var(--rasp)}
+html body .bshop .bs-terms li:last-child{border-bottom:0}
+html body .bshop .bs-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:14px 14px 22px;font:500 13px/1.5 var(--ff);color:#6b5870;text-align:center}
+html body .bshop .bs-foot a{text-decoration:underline;text-underline-offset:2px}
+@media(min-width:640px){html body .bshop .bs-head{padding:26px 24px 16px}
+html body .bshop .bs-grid{gap:16px}
+html body .bshop .bs-card,html body .bshop .bs-sk{flex-basis:calc((100% - 32px)/3)}
+html body .bshop .bs-card{padding:12px 12px 14px;gap:10px}
+html body .bshop .bs-books{width:120px}
+html body .bshop .bs-contact{padding:14px 16px 10px}
+html body .bshop .bs-contact-in{padding:30px 30px 18px}}
+@media(min-width:1000px){html body .bshop .bs-head{padding:38px 24px 22px}
+html body .bshop .bs-books{position:absolute;order:0;left:24px;top:20px;width:170px}
+html body .bshop .bs-list{padding:10px 24px 24px}
+html body .bshop .bs-grid{gap:20px}
+html body .bshop .bs-card,html body .bshop .bs-sk{flex-basis:calc((100% - 60px)/4)}
+html body .bshop .bs-t{min-height:56px}
+html body .bshop .bs-ico{width:38px;height:38px}
+html body .bshop .bs-ico .bs-ic{width:22px;height:22px}
+html body .bshop .bs-contact{padding:20px 24px 14px}
+html body .bshop .bs-foot{font-size:14px;padding:22px 24px 30px}}
+@media(prefers-reduced-motion:reduce){html body .bshop .bs-card{transition:none}
+html body .bshop .bs-card:hover{transform:none}
+html body .bshop .bs-sk{animation:none}}
+html body{background:#fdeaf1}html body main.bshop-main{margin-block:0!important;padding:0!important}html body main.bshop-main>*{margin-block:0!important}
+</style>
+<div class="bshop" id="bshop" dir="rtl" lang="he">
+<svg class="bs-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="bsg-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#16a2ac"/></linearGradient>
+<linearGradient id="bsg-rose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbb9d0"/><stop offset="1" stop-color="#ef86b0"/></linearGradient>
+<symbol id="bs-i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100-4.400-4.300 6.100-.9L12 3Z"/></symbol>
+<symbol id="bs-i-book" viewBox="0 0 24 24"><path d="M12 6.500C10.400 5.200 8 4.500 3 4.500v13c5 0 7.400.7 9 2 1.600-1.300 4-2 9-2v-13c-5 0-7.400.7-9 2Z"/><path d="M12 6.500v13"/></symbol>
+<symbol id="bs-i-cards" viewBox="0 0 24 24"><rect x="8" y="3.500" width="12" height="15" rx="2"/><path d="M4.500 7.500v11a2 2 0 0 0 2 2h9"/></symbol>
+<symbol id="bs-i-drop" viewBox="0 0 24 24"><path d="M12 3.500c-3 4-5.500 7-5.500 10.500a5.500 5.500 0 0 0 11 0c0-3.500-2.500-6.500-5.500-10.500Z"/></symbol>
+<symbol id="bs-i-puzzle" viewBox="0 0 24 24"><path d="M19.400 7.900c-.1.300.1.600.3.900l1.600 1.600a2.400 2.400 0 0 1 0 3.400l-1.600 1.600a1 1 0 0 1-.8.300c-.5-.1-.8-.5-1-.9a2.500 2.500 0 1 0-3.200 3.200c.4.200.900.500.900 1a1 1 0 0 1-.3.800l-1.600 1.600a2.400 2.400 0 0 1-3.400 0l-1.600-1.600a1 1 0 0 0-.9-.3c-.5.100-.8.500-1 1a2.500 2.500 0 1 1-3.200-3.200c.5-.2.900-.5 1-1a1 1 0 0 0-.3-.9l-1.600-1.600a2.400 2.400 0 0 1 0-3.400l1.500-1.500c.2-.2.600-.4.900-.3.500.1.900.5 1.100 1a2.500 2.500 0 1 0 3.300-3.300c-.5-.2-.9-.6-1-1.100 0-.3.100-.7.300-.9l1.500-1.500a2.400 2.400 0 0 1 3.400 0l1.600 1.600c.2.200.600.300.900.300.500-.1.800-.5 1-1a2.500 2.500 0 1 1 3.200 3.200c-.5.200-.9.500-1 1Z"/></symbol>
+<symbol id="bs-i-brain" viewBox="0 0 24 24"><path d="M12 5V19M9.500 4.500A3 3 0 0 0 6.500 7.500 3 3 0 0 0 4.300 10.400a3 3 0 0 0 .900 2.400 3 3 0 0 0 1.500 4.800 3 3 0 0 0 2.800 1.900c1.400 0 2.500-1 2.500-2.200V6.700c0-1.300-1.100-2.200-2.500-2.200ZM14.500 4.500a3 3 0 0 1 3 3 3 3 0 0 1 2.200 2.900 3 3 0 0 1-.9 2.400 3 3 0 0 1-1.500 4.800 3 3 0 0 1-2.800 1.900c-1.400 0-2.500-1-2.500-2.200V6.700c0-1.300 1.100-2.200 2.500-2.200Z"/></symbol>
+<symbol id="bs-i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.500"/></symbol>
+<symbol id="bs-i-cart" viewBox="0 0 24 24"><path d="M2.500 3.500h2.600l2.300 11.200a1.500 1.500 0 0 0 1.500 1.200h8.700a1.500 1.500 0 0 0 1.500-1.100l1.600-6.700H6"/><circle cx="9.500" cy="20" r="1.500"/><circle cx="17.500" cy="20" r="1.500"/></symbol>
+<symbol id="bs-i-heart" viewBox="0 0 24 24"><path d="M12 20.300C6.800 16.900 3.200 13.700 3.200 9.700 3.200 7.100 5.200 5.200 7.500 5.200c1.900 0 3.600 1.100 4.500 2.800.9-1.700 2.600-2.800 4.500-2.800 2.300 0 4.300 1.900 4.300 4.500 0 4-3.600 7.200-8.800 10.600Z"/></symbol>
+<symbol id="bs-i-card" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6.500 15h4"/></symbol>
+<symbol id="bs-i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="bs-i-truck" viewBox="0 0 24 24"><path d="M2.500 6.500h11v9h-11zM13.500 9.500h4l3 3v3h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></symbol>
+<symbol id="bs-i-wa" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+<symbol id="bs-i-orn" viewBox="0 0 28 26"><g stroke-linecap="round" stroke-width="3" fill="none"><path d="M5 5.500 20 2.500"/><path d="M3 13.500 25 9.500"/><path d="M6 22 20 19.500"/></g></symbol>
+</defs></svg>
+<header class="bs-head">
+<h1 class="bs-h1"><svg class="bs-orn" aria-hidden="true"><use href="#bs-i-orn"/></svg>קטלוג המוצרים של ברכה</h1>
+<p class="bs-pill"><svg class="bs-ic" aria-hidden="true"><use href="#bs-i-heart"/></svg><span>כל המוצרים ללמידה אותיות חווייתית ומוצלחת!</span></p>
+<svg class="bs-books" viewBox="0 0 240 156" aria-hidden="true" focusable="false"><ellipse cx="120" cy="148" rx="104" ry="6" fill="#8a3d70" opacity=".16"/><rect x="8" y="104" width="220" height="38" rx="8" fill="url(#bsg-teal)"/><rect x="62" y="110" width="162" height="26" rx="4" fill="#fff8ea"/><path d="M68 117H220M68 123H220M68 129H220" stroke="#e8d9bd" stroke-width="1.400" fill="none"/><path d="M26 108v30M34 108v30" stroke="#f6dc86" stroke-width="2.400" fill="none"/><rect x="22" y="68" width="196" height="38" rx="8" fill="url(#bsg-rose)"/><rect x="22" y="68" width="196" height="8" rx="4" fill="#f5b81f"/><rect x="72" y="79" width="142" height="22" rx="4" fill="#fff8ea"/><path d="M78 85H210M78 91H210M78 97H210" stroke="#e8d9bd" stroke-width="1.400" fill="none"/><path d="M118 66C100 52 70 49 38 55l5 13c30-4 54-1 75 6V66Z" fill="#fffdf6" stroke="#e3d5ba" stroke-width="1.200"/><path d="M118 66c18-14 48-17 80-11l-5 13c-30-4-54-1-75 6V66Z" fill="#fff9ec" stroke="#e3d5ba" stroke-width="1.200"/><g transform="translate(88 2)"><path d="M30 52C10 38 4 30 4 21 4 13 10 8 17 8c6 0 10 3 13 9 3-6 7-9 13-9 7 0 13 5 13 13 0 9-6 17-26 31Z" fill="#fffdf2" stroke="#fff" stroke-width="10.500" stroke-linejoin="round"/><path d="M30 52C10 38 4 30 4 21 4 13 10 8 17 8c6 0 10 3 13 9 3-6 7-9 13-9 7 0 13 5 13 13 0 9-6 17-26 31Z" fill="#fffdf2" stroke="#f0b400" stroke-width="5" stroke-linejoin="round"/></g><path d="M149 22l6-9M158 29l9-4M160 40l9 2" stroke="#f0b400" stroke-width="3.400" stroke-linecap="round" fill="none"/></svg>
+</header>
+<section class="bs-list" aria-labelledby="bs-count-h"><h2 class="sr-only" id="bs-count-h">המוצרים</h2>
+<div class="bs-grid" aria-busy="true"><div class="bs-sk" aria-hidden="true"></div><div class="bs-sk" aria-hidden="true"></div><div class="bs-sk" aria-hidden="true"></div><div class="bs-sk" aria-hidden="true"></div></div>
+<p class="bs-live sr-only" role="status" aria-live="polite"></p>
+<noscript><p class="bs-note">כדי להציג את המוצרים צריך להפעיל JavaScript בדפדפן. אפשר להזמין ישירות בוואטסאפ: <a href="https://wa.me/972535264180?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%91%D7%A8%D7%9B%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%95%D7%A6%D7%A8%D7%99%D7%9D%20%D7%9E%D7%94%D7%A7%D7%98%D7%9C%D7%95%D7%92."><u>053-5264180</u></a>.</p></noscript>
+</section>
+<section class="bs-contact" aria-labelledby="bs-contact-h"><div class="bs-contact-in">
+<h2 class="bs-brand" id="bs-contact-h">ברכה ברנס</h2>
+<p class="bs-role">מנטורית לגיל הרך ומומחית ברכישת הקריאה</p>
+<p class="bs-ask">לפרטים ולהזמנות בוואטסאפ</p>
+<a class="bs-call" href="https://wa.me/972535264180?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%91%D7%A8%D7%9B%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%95%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%95%D7%A6%D7%A8%D7%99%D7%9D%20%D7%9E%D7%94%D7%A7%D7%98%D7%9C%D7%95%D7%92." target="_blank" rel="noopener"><svg class="bs-ic bs-ic-fill" aria-hidden="true"><use href="#bs-i-wa"/></svg><span dir="ltr">053-5264180</span></a>
+<ul class="bs-terms">
+<li><svg class="bs-ic" aria-hidden="true"><use href="#bs-i-card"/></svg><span>לתשלום באמצעות ביט באותו מספר</span></li>
+<li><svg class="bs-ic" aria-hidden="true"><use href="#bs-i-receipt"/></svg><span>לאחר התשלום שלחו אישור תשלום ופרטים למשלוח</span></li>
+<li><svg class="bs-ic" aria-hidden="true"><use href="#bs-i-truck"/></svg><span>המחירים אינם כוללים משלוח</span></li>
+<li><svg class="bs-ic" aria-hidden="true"><use href="#bs-i-receipt"/></svg><span>קבלה תישלח לאחר קבלת התשלום</span></li>
+</ul>
+</div></section>
+<footer class="bs-foot"><p>© ברכה ברנס | כל הזכויות שמורות</p><p>Designed by <a href="https://nivcreative.com" target="_blank" rel="noopener">NivCreative</a></p></footer>
+</div>
+<script id="bs-js">
+/* Bracha shop page: the catalog cards are rendered from the WooCommerce Store API (public, read-only): name, short description, image, price, link. Cards are built
+   with DOM calls (no HTML strings to escape). Written for WordPress (see README): no double ampersand, no double-slash comments. */
+(function () {
+  var root = document.getElementById('bshop');
+  if (!root) return;
+  if (root.getAttribute('data-bs-ready')) return;
+  root.setAttribute('data-bs-ready', '1');
+  var grid = root.querySelector('.bs-grid');
+  var live = root.querySelector('.bs-live');
+  var WA = 'https://wa.me/972535264180?text=' + encodeURIComponent('שלום ברכה, אשמח לקבל פרטים ולהזמין מוצרים מהקטלוג.');
+  var ORDER = ['alphabet-poster', 'letter-stories', 'small-letter-cards', 'vowels-kit', 'alphabet-puzzle', 'memory-cards', 'letter-wheels'];
+  var LOOK = { 'alphabet-poster': ['mint', 'star'], 'letter-stories': ['lav', 'book'], 'small-letter-cards': ['pink', 'cards'], 'vowels-kit': ['mint', 'drop'],
+               'alphabet-puzzle': ['mint', 'puzzle'], 'memory-cards': ['lav', 'brain'], 'letter-wheels': ['mint', 'target'] };
+  var SPARE = [['mint', 'star'], ['lav', 'book'], ['pink', 'cards']];
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function icon(id, cls) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('class', cls || 'bs-ic');
+    s.setAttribute('aria-hidden', 'true');
+    var u = document.createElementNS(NS, 'use');
+    u.setAttribute('href', '#bs-i-' + id);
+    s.appendChild(u);
+    return s;
+  }
+  function plain(html) {
+    return (new DOMParser().parseFromString(html || '', 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function money(p) {
+    var minor = Number(p.prices.currency_minor_unit) || 0;
+    var n = Number(p.prices.price) / Math.pow(10, minor);
+    return n.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪';
+  }
+  function card(p, i) {
+    var look = LOOK[p.slug] || SPARE[i % SPARE.length];
+    var name = plain(p.name);
+    var out = p.is_in_stock === false;
+    var c = el('article', 'bs-card bs-' + look[0] + (out ? ' is-out' : ''));
+    var t = el('div', 'bs-t');
+    var h = el('h3');
+    var a = el('a', 'bs-tl', name);
+    a.href = p.permalink;
+    h.appendChild(a);
+    var ic = el('span', 'bs-ico');
+    ic.appendChild(icon(look[1]));
+    t.appendChild(h);
+    t.appendChild(ic);
+    c.appendChild(t);
+    var parts = plain(p.short_description).split('|').map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 0; });
+    if (parts.length > 0) {
+      var d = el('p', 'bs-d');
+      parts.forEach(function (x) { d.appendChild(el('span', 'bs-dl', x)); });
+      c.appendChild(d);
+    }
+    var im = p.images ? p.images[0] : null;
+    if (im) {
+      var box = el('a', 'bs-img');
+      box.href = p.permalink;
+      box.tabIndex = -1;
+      box.setAttribute('aria-hidden', 'true');
+      var img = document.createElement('img');
+      img.src = im.src;
+      if (im.srcset) { img.srcset = im.srcset; img.sizes = '(min-width: 1000px) 260px, (min-width: 640px) 33vw, 50vw'; }
+      img.alt = '';
+      img.width = 400;
+      img.height = 300;
+      img.decoding = 'async';
+      if (i > 3) img.loading = 'lazy';
+      box.appendChild(img);
+      c.appendChild(box);
+    }
+    var pr = el('p', 'bs-p');
+    pr.appendChild(el('span', 'l', 'מחיר:'));
+    var s = el('strong');
+    var bdi = el('bdi', '', money(p));
+    s.appendChild(bdi);
+    pr.appendChild(s);
+    c.appendChild(pr);
+    var b = el('a', 'bs-b');
+    b.href = p.permalink;
+    b.setAttribute('aria-label', (out ? 'אזל מהמלאי: ' : 'להזמנה: ') + name);
+    b.appendChild(el('span', '', out ? 'אזל מהמלאי' : 'להזמנה'));
+    if (!out) b.appendChild(icon('cart'));
+    c.appendChild(b);
+    return c;
+  }
+  function sortKey(p, i) {
+    var k = ORDER.indexOf(p.slug);
+    return (k === -1 ? 100 : k) * 1000 + i;
+  }
+  function render(list) {
+    var items = list.map(function (p, i) { return { p: p, k: sortKey(p, i) }; });
+    items.sort(function (x, y) { return x.k - y.k; });
+    grid.textContent = '';
+    items.forEach(function (it, i) { grid.appendChild(card(it.p, i)); });
+    grid.setAttribute('aria-busy', 'false');
+    if (live) live.textContent = 'מוצגים ' + items.length + ' מוצרים';
+  }
+  function fail() {
+    grid.textContent = '';
+    grid.setAttribute('aria-busy', 'false');
+    var n = el('p', 'bs-note');
+    n.appendChild(document.createTextNode('לא הצלחנו לטעון את המוצרים. אפשר להזמין ישירות בוואטסאפ: '));
+    var a = el('a', '', '053-5264180');
+    a.href = WA;
+    n.appendChild(a);
+    grid.appendChild(n);
+  }
+  fetch('/wp-json/wc/store/v1/products?per_page=100', { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (list) { if (list.length > 0) render(list); else fail(); })
+    .catch(fail);
+})();
+
+</script>
+<!-- /wp:html -->
