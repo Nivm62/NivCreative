@@ -72,13 +72,18 @@
       img.height = 300;
       img.decoding = 'async';
       if (i > 3) img.loading = 'lazy';
+      var wide = function () { if (img.naturalHeight > 0) { if (img.naturalWidth / img.naturalHeight < 1.15) box.classList.add('is-tall'); } };
+      img.addEventListener('load', wide);
+      if (img.complete) wide();
       box.appendChild(img);
+      box.appendChild(icon('spark', 'bs-spark'));
       c.appendChild(box);
     }
     var pr = el('p', 'bs-p');
     pr.appendChild(el('span', 'l', 'מחיר:'));
     var s = el('strong');
     var bdi = el('bdi', '', money(p));
+    bdi.dir = 'rtl';
     s.appendChild(bdi);
     pr.appendChild(s);
     c.appendChild(pr);

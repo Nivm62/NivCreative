@@ -39,6 +39,21 @@ async function open(b, w, opts, route) {
     ok(w + 'px: order and prices follow the catalog', JSON.stringify(m.slugs) === JSON.stringify(ORDER) && JSON.stringify(m.prices) === JSON.stringify(ORDER.map(price)), m.slugs.join(',') + ' ' + m.prices.join(','));
     ok(w + 'px: title, picture and button all go to the product page', m.links);
     ok(w + 'px: no clipped text, images loaded, no console errors', m.clip.length === 0 && m.imgs === 0 && p.errs.length === 0, m.clip.join(' | ') + ' imgs=' + m.imgs + ' ' + p.errs.join(' | '));
+    // the mockup: pink ribbon + mint pill centred, sparkles inside the screen, the page colour is the cream of the mockup (no band under the header), pictures in equal 3:2 boxes,
+    // and on phones the last card of an odd count is wide with the picture on the left of the price and the button
+    const g = await p.evaluate(() => {
+      const R = e => { const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width, h: b.height }; };
+      const cards = [...document.querySelectorAll('.bs-card')], last = cards[cards.length - 1], grid = R(document.querySelector('.bs-grid')), vw = innerWidth;
+      const rib = R(document.querySelector('.bs-ribbon')), pill = R(document.querySelector('.bs-pill')), sp = [...document.querySelectorAll('.bs-sp')].map(R);
+      const wide = vw < 640 && cards.length % 2 === 1;
+      const boxes = cards.filter(c => c !== (wide ? last : null)).map(c => R(c.querySelector('.bs-img'))).map(b => b.w / b.h);
+      const out = { rib: (rib.l + rib.r) / 2 - vw / 2, pill: (pill.l + pill.r) / 2 - vw / 2, sp: sp.every(s => s.l >= 0 && s.r <= vw), bg: getComputedStyle(document.body).backgroundColor, ratios: [Math.min(...boxes), Math.max(...boxes)], wide, pillOne: pill.h < 80 };
+      if (wide) { const i = R(last.querySelector('.bs-img')), c = R(last.querySelector('.bs-p')), bt = R(last.querySelector('.bs-b')), t = R(last.querySelector('.bs-t')); out.lastW = R(last).w / grid.w; out.imgLeft = i.r <= Math.min(c.l, bt.l) + 1; out.sameRow = i.t < bt.b && i.b > c.t; out.titleC = Math.abs((t.l + t.r) / 2 - (R(last).l + R(last).r) / 2) < 4; }
+      return out;
+    });
+    ok(w + 'px: ribbon and subtitle centred, sparkles inside the screen, cream page colour', Math.abs(g.rib) < 3 && Math.abs(g.pill) < 3 && g.sp && g.bg === 'rgb(254, 247, 244)', JSON.stringify([Math.round(g.rib), Math.round(g.pill), g.sp, g.bg]));
+    ok(w + 'px: pictures sit in equal 3:2 boxes', g.ratios[0] > 1.45 && g.ratios[1] < 1.55, g.ratios.map(x => x.toFixed(2)).join('-'));
+    if (g.wide) ok(w + 'px: last card is wide (about 78%), picture left of price and button, title centred', g.lastW > 0.7 && g.lastW < 0.85 && g.imgLeft && g.sameRow && g.titleC, JSON.stringify([g.lastW.toFixed(2), g.imgLeft, g.sameRow, g.titleC]));
     await ctx.close();
   }
 

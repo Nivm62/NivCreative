@@ -54,7 +54,7 @@ def walk(css):
     return '\n'.join(out)
 def prefixed_css(css): return walk(re.sub(r'/\*.*?\*/', '', css, flags=re.S))
 
-PAGE_RULES = ('html body{background:#fdeaf1}'
+PAGE_RULES = ('html body{background:#fef7f4}'
               'html body main.bshop-main{margin-block:0!important;padding:0!important}'
               'html body main.bshop-main>*{margin-block:0!important}')
 
