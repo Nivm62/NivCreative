@@ -15,7 +15,7 @@
   var body = $('.bk-body'), live = $('.bk-live'), alertBox = $('.bk-alert'), toast = $('.bk-toast');
   var link = document.querySelector('link[rel="https://api.w.org/"]');
   var API = ((link ? link.href : '') || (location.origin + '/wp-json/')).replace(/\/?$/, '/') + 'wc/store/v1/';
-  var WA = '972535264180', CATALOG = '/#products-catalog', CHECKOUT = '/checkout/';
+  var WA = '972535264180', CATALOG = '/shop/', CHECKOUT = '/checkout/';
   var REDUCE = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
   var NBSP = String.fromCharCode(160), HEB = new RegExp('[' + String.fromCharCode(0x590) + '-' + String.fromCharCode(0x5FF) + ']');
 

@@ -51,7 +51,7 @@ const ok = (name, cond, extra) => { console.log((cond ? 'PASS ' : 'FAIL ') + nam
   await p.click('.bk-toast [data-act=undo]'); await p.waitForTimeout(1500); s = await server(); ok('undo: item 86 back', s.items.length === 2 && s.total === '173', JSON.stringify(s)); ok('undo: UI has 2 rows', (await p.$$('.bk-row')).length === 2);
   // F: empty cart
   await p.click(row(1) + ' [data-act=del]'); await p.waitForTimeout(500); await p.click(row(1) + ' [data-act=del]'); await p.waitForTimeout(900);
-  ok('empty state shown', await p.isVisible('.bk-empty'), await txt('.bk-empty h2')); ok('empty CTA points to catalog', (await p.getAttribute('.bk-empty .bk-cta', 'href')) === '/#products-catalog');
+  ok('empty state shown', await p.isVisible('.bk-empty'), await txt('.bk-empty h2')); ok('empty CTA points to catalog', (await p.getAttribute('.bk-empty .bk-cta', 'href')) === '/shop/');
   await p.screenshot({ path: require('os').tmpdir() + '/cart-empty-390.png', fullPage: true });
   await p.click('.bk-toast [data-act=undo]'); await p.waitForTimeout(1500); s = await server(); ok('undo after emptying restores one item', s.items.length === 1, JSON.stringify(s));
   await L.clearCart(p); await L.addItems(p, [86]); await p.reload({ waitUntil: 'networkidle' }); await p.waitForSelector('.bk-grid');
