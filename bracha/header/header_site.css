@@ -1,0 +1,14 @@
+/* Base for the site-wide golden header (the home page's Elementor header rules follow, from ../product/header.css) */
+html body .gh-site{margin:0;padding:0;direction:rtl;text-align:right;font-family:'Heebo','Assistant',sans-serif;font-size:16px;line-height:1.5}
+html body .gh-site *,html body .gh-site *::before,html body .gh-site *::after{box-sizing:border-box}
+html body .gh-site a{text-decoration:none}
+html body .gh-site :where(p,ul,figure){margin:0}
+html body .gh-site .elementor-widget{margin:0}
+/* the header is position:fixed: keep page content from sliding under it (home page header: top 12/16px + ~80-92px tall) */
+html body .gh-space{height:100px;margin:0!important}
+@media(min-width:1024px){html body .gh-space{height:124px}}
+/* phone/tablet: the menu is a dropdown under the header; its wrapper must not block clicks on the page while the menu is closed */
+@media(max-width:1023px){
+ html body .gh-site .gh-nav-w{pointer-events:none}
+ html body .gh-site .bracha-golden-header.open .gh-nav-w .gh-menu{pointer-events:auto}
+}

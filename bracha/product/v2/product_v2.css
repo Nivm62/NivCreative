@@ -1,7 +1,7 @@
 /* Bracha product page v2 — pastel (mockup of 2026-12-06). Scoped to .bp2-page.
    Palette: navy #17284d, ink #2c3a63, mint #c9f0e7, lavender #e4dcf8, pink #fbd9e8, price pill #fce4ee, blue #5b9cf5, button #f2549c→#d02a76. */
 html body .bp2-page{--navy:#17284d;--ink:#2c3a63;--mint:#c9f0e7;--lav:#e4dcf8;--lav-d:#c9b6ee;--pink:#fbd9e8;--pill:#fce4ee;--blue:#5b9cf5;
- direction:rtl;text-align:right;color:var(--navy);font-family:'Heebo','Assistant',sans-serif;font-size:16px;line-height:1.5;position:relative;overflow-x:hidden;min-height:100vh;margin:0;padding:10px 0 0;background:linear-gradient(180deg,#fdf9f6,#fbf2ef)}
+ direction:rtl;text-align:right;color:var(--navy);font-family:'Heebo','Assistant',sans-serif;font-size:16px;line-height:1.5;position:relative;overflow-x:hidden;min-height:100vh;margin:0;padding:0;background:linear-gradient(180deg,#fdf9f6,#fbf2ef)}
 html body .wp-site-blocks{padding:0!important}
 html body .bp2-page *,html body .bp2-page *::before,html body .bp2-page *::after{box-sizing:border-box}
 html body .bp2-page :where(h1,h2,h3,p,ul,ol,figure){margin-block:0}
@@ -9,29 +9,6 @@ html body .bp2-page a{text-decoration:none;color:inherit}
 html body .bp2-page :focus-visible{outline:3px solid #17284d;outline-offset:3px;border-radius:10px}
 /* WordPress adds block-gap margins between flow children: spacing here is done with grid/flex gap */
 html body .bp2-page>*,html body .bp2-page .bp2-main>*,html body .bp2-page .bp2-hero>*,html body .bp2-page .bp2-text>*,html body .bp2-page .bp2-more>*,html body .bp2-page .bp2-about>*,html body .bp2-page .bp2-price>*,html body .bp2-page .bp2-media>*{margin-block:0!important}
-
-/* ---- header ---- */
-html body .bp2-page .bp2-header{position:sticky;top:10px;z-index:60;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-inline:12px;padding:8px 12px;border-radius:28px;background:rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(214,150,170,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html body .bp2-page .bp2-burger{grid-column:1;width:46px;height:46px;border:0;border-radius:50%;background:#eeedfd;display:grid;place-content:center;gap:5px;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .18s ease-out}
-html body .bp2-page .bp2-burger span{display:block;width:22px;height:3px;border-radius:3px;background:var(--blue);transition:transform .25s ease,opacity .2s ease}
-html body .bp2-page .bp2-burger:active{transform:scale(.94)}
-html body .bp2-page .bp2-header.open .bp2-burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-html body .bp2-page .bp2-header.open .bp2-burger span:nth-child(2){opacity:0}
-html body .bp2-page .bp2-header.open .bp2-burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-html body .bp2-page .bp2-logo{grid-column:2;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1}
-html body .bp2-page .bp2-logo::before{content:"";width:34px;height:25px;margin-bottom:2px;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M30 9C22 3 10 3 3 7v31c7-4 19-4 27 2 8-6 20-6 27-2V7c-7-4-19-4-27 2ZM30 9v31' fill='%23fff4dc' stroke='%23f3a634' stroke-width='3.500' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
-html body .bp2-page .bp2-logo strong{font:800 clamp(21px,6vw,32px)/1.05 Heebo,sans-serif;color:var(--navy);letter-spacing:0}
-html body .bp2-page .bp2-logo small{position:relative;display:flex;align-items:center;gap:6px;font:500 11px/1.2 Heebo,sans-serif;color:var(--ink);white-space:nowrap}
-html body .bp2-page .bp2-logo small::before,html body .bp2-page .bp2-logo small::after{content:"";width:14px;height:2px;border-radius:2px;background:var(--lav-d)}
-html body .bp2-page .bp2-wa{grid-column:3;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--mint);color:var(--navy);font:700 12.5px/1.15 Heebo,sans-serif;transition:transform .18s ease-out,box-shadow .18s ease-out}
-html body .bp2-page .bp2-wa svg{width:28px;height:28px;flex:none;fill:#13a07a}
-html body .bp2-page .bp2-wa span{display:block;max-width:92px;text-wrap:balance}
-html body .bp2-page .bp2-wa:active{transform:scale(.97)}
-html body .bp2-page .bp2-menu{position:absolute;top:calc(100% + 8px);right:0;left:0;display:none;flex-direction:column;gap:2px;padding:10px;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(120,80,150,.18)}
-html body .bp2-page .bp2-header.open .bp2-menu{display:flex}
-html body .bp2-page .bp2-menu a{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:14px;font:600 17px/1.2 Heebo,sans-serif;color:var(--navy)}
-html body .bp2-page .bp2-menu a:active{background:var(--lav)}
 
 /* ---- hero: image on the right, text on the left (as in the mockup) ---- */
 html body .bp2-page .bp2-main{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1120px;margin-inline:auto;padding:18px 14px 8px}
@@ -126,22 +103,13 @@ html body .bp2-page .bp2-foot .bp2-copy{margin-top:8px;font-size:13px;color:var(
 html body .bp2-page .bp2-foot .bp2-copy a{color:#13a07a;font-weight:600}
 
 @media (hover:hover) and (pointer:fine){
- html body .bp2-page .bp2-wa:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(19,160,122,.22)}
  html body .bp2-page .bp2-text .single_add_to_cart_button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(208,42,118,.4)}
- html body .bp2-page .bp2-menu a:hover{background:var(--lav)}
  html body .bp2-page .bp2-more .wc-block-product{transition:transform .25s cubic-bezier(.23,1,.32,1),box-shadow .25s ease}
  html body .bp2-page .bp2-more .wc-block-product:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(160,120,190,.22)}
 }
 
 /* ---- tablet + desktop ---- */
 @media(min-width:900px){
- html body .bp2-page .bp2-header{max-width:1120px;margin-inline:auto;padding:10px 22px;grid-template-columns:auto 1fr auto}
- html body .bp2-page .bp2-burger{display:none}
- html body .bp2-page .bp2-logo{grid-column:1;grid-row:1;justify-self:start}
- html body .bp2-page .bp2-menu{position:static;grid-column:2;grid-row:1;display:flex;flex-direction:row;justify-content:center;gap:4px;padding:0;background:none;box-shadow:none;border-radius:0}
- html body .bp2-page .bp2-menu a{padding:6px 18px;min-height:44px;font-size:17px;border-radius:999px}
- html body .bp2-page .bp2-wa{grid-column:3;grid-row:1;font-size:15px}
- html body .bp2-page .bp2-wa span{max-width:none;white-space:nowrap}
  html body .bp2-page .bp2-main{padding:34px 24px 10px}
  html body .bp2-page .bp2-hero{gap:44px}
  html body .bp2-page .bp2-media .woocommerce-product-gallery__image img,html body .bp2-page .bp2-media .wp-post-image{aspect-ratio:4/3.2;object-fit:contain;padding:10px}

@@ -26,12 +26,6 @@ def api(method, path, body=None, ok404=False):
         sys.exit('HTTP %s %s %s: %s' % (e.code, method, path, e.read().decode()[:300]))
 
 css = open(os.path.join(HERE, 'product_v2.css'), encoding='utf-8').read(); js = open(os.path.join(HERE, 'product_v2.js'), encoding='utf-8').read()
-WA_ICON = '<svg aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>'
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Assistant:wght@400;600;700&display=swap">'
-HEADER = ('<header class="bp2-header"><button class="bp2-burger" type="button" aria-expanded="false" aria-controls="bp2-menu" aria-label="פתיחת תפריט"><span></span><span></span><span></span></button>'
-  '<a class="bp2-logo" href="/" aria-label="ברכה ברנס – לעמוד הבית"><strong>ברכה ברנס</strong><small>למידה · קריאה · ביטחון</small></a>'
-  '<a class="bp2-wa" href="https://wa.link/2qo7tw" target="_blank" rel="noopener" data-bp-wa>%s<span>דברו איתי בווטסאפ</span></a>'
-  '<nav class="bp2-menu" id="bp2-menu" aria-label="תפריט ראשי"><a href="/#top" tabindex="-1">בית</a><a href="/#about" tabindex="-1">עליי</a><a href="/#products-catalog" tabindex="-1">קטלוג מוצרים</a><a href="/#reviews" tabindex="-1">המלצות</a><a href="/#contact" tabindex="-1">צור קשר</a></nav></header>') % WA_ICON
 def ico(paths, extra=''): return '<svg viewBox="0 0 24 24" aria-hidden="true"%s>%s</svg>' % (extra, paths)
 STAR = '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8Z"/>'
 BRAIN = '<path d="M9.5 4.5A3 3 0 0 0 6.6 7 3.2 3.2 0 0 0 4 10.2c0 1 .4 1.8 1.1 2.4A3.3 3.3 0 0 0 6 18a3 3 0 0 0 3.5 1.9V4.5ZM14.5 4.5A3 3 0 0 1 17.4 7 3.2 3.2 0 0 1 20 10.2c0 1-.4 1.8-1.1 2.4A3.3 3.3 0 0 1 18 18a3 3 0 0 1-3.5 1.9V4.5Z"/><path d="M9.5 9.5H8.3M14.5 9.5h1.2M9.5 14H8M14.5 14H16"/>'
@@ -64,11 +58,19 @@ hero = group('bp2-hero', text + '\n' + group('bp2-media', '<!-- wp:woocommerce/p
 about = group('bp2-about', '<!-- wp:post-content /-->')
 more = group('bp2-more', html(MORE_H) + '\n' + COLLECTION)
 main = group('bp2-main', '\n'.join(['<!-- wp:woocommerce/store-notices /-->', hero, about, html(GAIN), html(TRUST), more]), 'main')
-page = group('bp2-page', '\n'.join([html(FONTS + '\n<style id="bp2-css">\n' + css + '\n</style>'), html(HEADER), main, html(FOOTER), html('<script>\n' + js + '\n</script>')]))
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Assistant:wght@400;600;700&display=swap">'
+def header_ref():
+    # the home page's golden header, stored once as a synced pattern (see ../../header/build_header.py); template parts are not rendered on this site
+    f = os.path.join(HERE, '../../header/.block_id')
+    return '<!-- wp:block {"ref":%d} /-->' % int(open(f).read()) if os.path.exists(f) else ''
+def build_page(header_slug=None):
+    hdr = header_ref()
+    return hdr + '\n' + group('bp2-page', '\n'.join([html(FONTS + '\n<style id="bp2-css">\n' + css + '\n</style>'), main, html(FOOTER), html('<script>\n' + js + '\n</script>')]))
+page = build_page()
 out = os.path.join(HERE, 'single-product.v2.template.html'); open(out, 'w', encoding='utf-8').write(page + '\n')
 print('built', len(page), 'bytes ->', os.path.relpath(out, HERE))
 
-def save_template(slug):
+def save_template(slug, page=page):
     tid = 'hostinger-ai-theme//' + slug
     body = {'slug': slug, 'theme': 'hostinger-ai-theme', 'status': 'publish', 'title': slug.replace('-', ' ').title(), 'description': 'Bracha pastel product page', 'content': page}
     if api('GET', 'wp/v2/templates/' + tid + '?context=edit', ok404=True) is None: r = api('POST', 'wp/v2/templates', body)
@@ -76,7 +78,7 @@ def save_template(slug):
     print('saved template', r['id'], r['source'], r['status'])
 
 if '--preview' in sys.argv:
-    save_template('single-product-' + PREVIEW_SLUG)
+    save_template('single-product-' + PREVIEW_SLUG, build_page())
     ex = api('GET', 'wc/v3/products?slug=%s&status=any' % PREVIEW_SLUG)
     src = api('GET', 'wc/v3/products?slug=alphabet-puzzle')[0]
     body = {'name': src['name'], 'slug': PREVIEW_SLUG, 'status': 'publish', 'catalog_visibility': 'hidden', 'post_password': PREVIEW_PW, 'regular_price': src['regular_price'],
