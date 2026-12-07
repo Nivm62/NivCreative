@@ -65,6 +65,7 @@ def prefixed_css(css): return walk(re.sub(r'/\*.*?\*/', '', css, flags=re.S))
 PAGE_RULES = ('html body{background:#fdeaf1}'
               'html body main.bhome-main{margin-top:-100px!important;padding:0!important}'
               '@media(min-width:1024px){html body main.bhome-main{margin-top:-124px!important}}'
+              '@media(max-width:700px){html.gh-cart-on body main.bhome-main{margin-top:-134px!important}}'   # the spacer is 34px taller there (floating cart button, header_site.css)
               'html body main.bhome-main>*{margin-block:0!important}'
               '@media(prefers-reduced-motion:no-preference){html:has(.bhome){scroll-behavior:smooth}}')
 

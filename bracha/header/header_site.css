@@ -12,3 +12,21 @@ html body .gh-space{height:100px;margin:0!important}
  html body .gh-site .gh-nav-w{pointer-events:none}
  html body .gh-site .bracha-golden-header.open .gh-nav-w .gh-menu{pointer-events:auto}
 }
+/* floating cart button hanging under the header: icon + total of the items (numbers come from the Store API, see header_site.js). It is a child of the header so it follows
+   the header's height (the header gets shorter after scrolling) without any script. Empty cart: cream pill; with items: the magenta of the buttons + a count badge. */
+html body .gh-site .bracha-golden-header>.gh-cart{position:absolute;top:calc(100% + 8px);left:18px;right:auto;z-index:2;display:inline-flex;align-items:center;gap:8px;height:40px;margin:0;padding:0 14px 0 12px;border:1.5px solid #d7a33c;border-radius:999px;
+ background:linear-gradient(105deg,#fff8f0,#fbe9ed);color:#0d1b4a;font:800 15px/1 'Heebo','Assistant',sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 6px 16px rgba(137,37,82,.22);transition:transform .15s ease,box-shadow .15s ease}
+html body .gh-site .gh-cart::before{content:"";position:absolute;inset:-5px}
+html body .gh-site .gh-cart:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(137,37,82,.28)}
+html body .gh-site .gh-cart:focus-visible{outline:3px solid #0d1b4a;outline-offset:2px}
+html body .gh-site .gh-cart[hidden],html body .gh-site .gh-cart [hidden]{display:none!important}
+html body .gh-site .gh-cart-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+html body .gh-site .gh-cart-ic{position:relative;display:block;flex:none;width:22px;height:22px;color:#9b0b54}
+html body .gh-site .gh-cart-ic svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+html body .gh-site .gh-cart-n{position:absolute;top:-9px;right:-10px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#9b0b54;color:#fff;font:800 11px/18px 'Heebo','Assistant',sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+html body .gh-site .gh-cart.has{border-color:#fff;background:linear-gradient(180deg,#d6157b,#a30b59);color:#fff;box-shadow:0 8px 18px rgba(176,15,100,.34)}
+html body .gh-site .gh-cart.has .gh-cart-ic{color:#fff}
+html body .gh-site .gh-cart.has .gh-cart-n{background:#fff;color:#9b0b54;box-shadow:0 0 0 2px #a30b59}
+@media(min-width:1024px){html body .gh-site .bracha-golden-header>.gh-cart{top:calc(100% + 10px);left:30px;height:44px;gap:9px;padding:0 17px 0 14px;font-size:16.5px}}
+@media(max-width:700px){html.gh-cart-on body .gh-space{height:134px}}   /* the button hangs 8-48px under the header: keep the first line of every page clear of it */
+@media(prefers-reduced-motion:reduce){html body .gh-site .gh-cart{transition:none}html body .gh-site .gh-cart:hover{transform:none}}

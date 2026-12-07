@@ -30,6 +30,7 @@
 .bh-hero{--ww:clamp(164px,52vw,300px);--top:calc(var(--hdr) - 12px);--wtop:calc(var(--top) + var(--ww)*1.363*.92);
  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--wtop) + 104px);padding:calc(var(--hdr) + 6px) 0 40px;
  background:#e6eefa url({{SKY}}) 0 0/auto 100% no-repeat}
+@media(max-width:700px){.bh-hero{padding-top:calc(var(--hdr) + 48px)}}   /* room for the floating cart button that hangs under the header (header/header_site.css), so it does not cover the title */
 .bh-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
  background:radial-gradient(96% 64% at 28% 56%,rgba(255,252,250,.96) 0,rgba(255,252,250,.9) 40%,rgba(255,252,250,0) 74%)}
 .bh-hero-in{position:relative;z-index:4;width:100%;max-width:1180px;margin:0 auto;padding:0 12px}
