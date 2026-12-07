@@ -48,24 +48,24 @@ async function open(b, w, opts) {
   // ---- 2. behaviour at 390px
   let [ctx, p] = await open(b, 390, { deviceScaleFactor: 2 });
   const txt = s => p.evaluate(s => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : null; }, s);
-  const cur = () => p.$$eval('.bh-dot', d => d.findIndex(x => x.getAttribute('aria-current') === 'true'));
+  const cur = () => p.$$eval('.bh-rev .bh-dot', d => d.findIndex(x => x.getAttribute('aria-current') === 'true'));
   const settle = () => p.waitForTimeout(900);
   const nSlides = await p.$$eval('.bh-slide', s => s.length);
-  ok('5 real testimonials, same number of dots', nSlides === 5 && (await p.$$('.bh-dot')).length === 5);
+  ok('5 real testimonials, same number of dots', nSlides === 5 && (await p.$$('.bh-rev .bh-dot')).length === 5);
   ok('first slide current, previous disabled', (await cur()) === 0 && await p.$eval('.bh-prev', e => e.disabled) && !(await p.$eval('.bh-next', e => e.disabled)));
   const visibleSlide = () => p.evaluate(() => { const t = document.querySelector('.bh-track').getBoundingClientRect(); const c = t.left + t.width / 2; let best = -1, d = 1e9; [...document.querySelectorAll('.bh-slide')].forEach((s, i) => { const r = s.getBoundingClientRect(); const dd = Math.abs((r.left + r.width / 2) - c); if (dd < d) { d = dd; best = i; } }); return best; });
   await p.click('.bh-next'); await settle(); ok('next (the left arrow) shows slide 2', (await cur()) === 1 && (await visibleSlide()) === 1, 'cur=' + (await cur()) + ' visible=' + (await visibleSlide()));
-  await p.click('.bh-dot:nth-child(4)'); await settle(); ok('dot 4 shows slide 4', (await cur()) === 3 && (await visibleSlide()) === 3);
+  await p.click('.bh-rev .bh-dot:nth-child(4)'); await settle(); ok('dot 4 shows slide 4', (await cur()) === 3 && (await visibleSlide()) === 3);
   await p.click('.bh-prev'); await settle(); ok('previous shows slide 3', (await cur()) === 2 && (await visibleSlide()) === 2);
   await p.focus('.bh-track'); await p.keyboard.press('ArrowLeft'); await settle(); ok('ArrowLeft = next (RTL)', (await cur()) === 3);
   await p.keyboard.press('ArrowRight'); await settle(); ok('ArrowRight = previous (RTL)', (await cur()) === 2);
-  await p.click('.bh-dot:nth-child(5)'); await settle(); ok('last slide: next disabled', await p.$eval('.bh-next', e => e.disabled));
-  await p.click('.bh-dot:nth-child(1)'); await settle();
+  await p.click('.bh-rev .bh-dot:nth-child(5)'); await settle(); ok('last slide: next disabled', await p.$eval('.bh-next', e => e.disabled));
+  await p.click('.bh-rev .bh-dot:nth-child(1)'); await settle();
   const said = await txt('.bh-live'); ok('screen-reader status announces the slide', /^המלצה \d מתוך 5$/.test(said), said);
   // touch swipe: scroll the track by its width (the way a swipe does)
   await p.evaluate(() => { const t = document.querySelector('.bh-track'); t.scrollBy({ left: -t.clientWidth, behavior: 'auto' }); }); await settle();
   ok('swipe (native scroll-snap) updates the dots', (await cur()) === 1, 'cur=' + (await cur()));
-  await p.click('.bh-dot:nth-child(1)'); await settle();
+  await p.click('.bh-rev .bh-dot:nth-child(1)'); await settle();
   // read more on the long review
   const more = await p.$$eval('.bh-qmore', b => b.map(x => !x.hidden));
   ok('"read more" only where the text is cut (long reviews)', more[0] === true && more[1] === false, JSON.stringify(more));
@@ -106,6 +106,43 @@ async function open(b, w, opts) {
   await p.keyboard.press('Escape'); await p.waitForTimeout(300); ok('Escape closes it and removes the player', (await p.$$('dialog')).length === 0 && (await p.evaluate(() => document.activeElement.hasAttribute('data-bh-video'))));
   ok('no console errors during the interactions', p.errs.length === 0, p.errs.join(' | '));
   await ctx.close();
+
+  // ---- 2b. products slider: cards from the Store API, equal plates, dots per width, arrows from 640px, swipe/keyboard, links, no clipping
+  for (const w of [320, 390, 768, 1024, 1440]) {
+    const [c2, q] = await open(b, w);
+    await q.evaluate(() => document.getElementById('products').scrollIntoView()); await q.waitForSelector('.bh-pc', { timeout: 15000 }); await q.waitForTimeout(600);
+    const m = await q.evaluate(() => {
+      const cards = [...document.querySelectorAll('.bh-pc')], T = [...document.querySelectorAll('.bh-pc-t')];
+      const clip = e => { const b = e.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(e.querySelector('a,bdi,.l') ? e : e); const r = rg.getBoundingClientRect(); return r.top < b.top - 1 || r.bottom > b.bottom + 1 || r.left < b.left - 1 || r.right > b.right + 1; };
+      const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && getComputedStyle(e).display !== 'none'; };
+      return { n: cards.length, dots: document.querySelectorAll('.bh-ps-dots .bh-dot').length, plateH: [...new Set(T.map(t => Math.round(t.getBoundingClientRect().height)))],
+        clipped: T.filter(clip).length + [...document.querySelectorAll('.bh-pc-p')].filter(pp => { const a = pp.getBoundingClientRect(); return [...pp.querySelectorAll('strong,.l')].some(x => { const r = x.getBoundingClientRect(); return r.left < a.left || r.right > a.right || r.top < a.top || r.bottom > a.bottom; }); }).length, arrows: [...document.querySelectorAll('.bh-psb')].filter(vis).length,
+        hrefs: cards.map(c => c.querySelector('.bh-pc-tl').getAttribute('href')), all: document.querySelector('.bh-all').getAttribute('href'), sw: document.documentElement.scrollWidth,
+        prices: [...document.querySelectorAll('.bh-pc-p strong')].every(s => /\d/.test(s.textContent) && s.textContent.includes('₪')) };
+    });
+    ok(`products ${w}px: 7 cards, plates equal height, nothing clipped, no overflow`, m.n === 7 && m.plateH.length === 1 && m.clipped === 0 && m.sw === w, JSON.stringify(m.plateH) + ' clipped=' + m.clipped + ' sw=' + m.sw);
+    ok(`products ${w}px: dots ${w < 640 ? 7 : w < 1000 ? 4 : 3}, arrows ${w < 640 ? 'hidden' : 'shown'}`, m.dots === (w < 640 ? 7 : w < 1000 ? 4 : 3) && m.arrows === (w < 640 ? 0 : 2), 'dots=' + m.dots + ' arrows=' + m.arrows);
+    ok(`products ${w}px: card links go to /product/<slug>/, CTA to /shop/, prices show ₪`, m.hrefs.every(h => /\/product\/[^/]+\/$/.test(h)) && m.all === '/shop/' && m.prices);
+    if (w === 390 || w === 1440) {
+      const before = await q.evaluate(() => document.querySelector('.bh-ps-dots .bh-dot[aria-current=true]') && [...document.querySelectorAll('.bh-ps-dots .bh-dot')].findIndex(d => d.getAttribute('aria-current') === 'true'));
+      await q.focus('.bh-ps-track'); await q.keyboard.press('ArrowLeft'); await q.waitForTimeout(900);
+      const after = await q.evaluate(() => [...document.querySelectorAll('.bh-ps-dots .bh-dot')].findIndex(d => d.getAttribute('aria-current') === 'true'));
+      ok(`products ${w}px: ArrowLeft goes to the next page, ArrowRight back`, before === 0 && after === 1, before + '->' + after);
+      await q.keyboard.press('ArrowRight'); await q.waitForTimeout(900);
+      ok(`products ${w}px: back on the first page`, await q.evaluate(() => document.querySelector('.bh-ps-dots .bh-dot').getAttribute('aria-current') === 'true'));
+      await q.evaluate(() => { const d = document.querySelectorAll('.bh-ps-dots .bh-dot'); d[d.length - 1].click(); }); await q.waitForTimeout(1000);
+      ok(`products ${w}px: last dot reaches the end of the track`, await q.evaluate(() => { const t = document.querySelector('.bh-ps-track'); return Math.abs(t.scrollLeft) >= t.scrollWidth - t.clientWidth - 3; }));
+    }
+    ok(`products ${w}px: no console errors`, q.errs.length === 0, q.errs.join(' | '));
+    await c2.close();
+  }
+  {
+    const [c3, q] = await open(b, 390);
+    await q.route('**/wp-json/wc/store/v1/products**', r => r.fulfill({ status: 500, body: '{}' }));
+    await q.reload({ waitUntil: 'domcontentloaded' }); await q.evaluate(() => document.getElementById('products').scrollIntoView()); await q.waitForSelector('.bh-ps-note', { timeout: 15000 });
+    ok('products: API failure shows a note with a link to /shop/', await q.evaluate(() => document.querySelector('.bh-ps-note a').getAttribute('href') === '/shop/' && document.querySelectorAll('.bh-pc').length === 0));
+    await c3.close();
+  }
 
   // ---- 3. keyboard: every control reachable, visible focus, header first
   [ctx, p] = await open(b, 390);

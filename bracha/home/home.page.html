@@ -190,6 +190,72 @@ html body .bhome .bh-foot{font-size:14px;padding:22px 24px 30px}}
 html body .bhome .bh-hero-text{width:58%}}
 @media(prefers-reduced-motion:reduce){html body .bhome .bh-btn,html body .bhome .bh-card,html body .bhome .bh-arrow,html body .bhome .bh-dot{transition:none}
 html body .bhome .bh-btn:hover,html body .bhome .bh-card:hover{transform:none}}
+html body .bhome .bh-prod{position:relative;max-width:1180px;margin:0 auto;padding:34px 0 92px}
+html body .bhome .bh-prod-head{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 14px 0;text-align:center}
+html body .bhome .bh-pd-book{position:absolute;left:8px;top:0;width:clamp(52px,15vw,118px);height:auto}
+html body .bhome .bh-pd-heart{position:absolute;right:10px;top:2px;width:clamp(38px,11vw,80px);height:auto}
+html body .bhome .bh-rib-w{position:relative;filter:drop-shadow(0 6px 8px rgba(176,118,20,.32))}
+html body .bhome .bh-rib{display:block;margin:0;padding:12px clamp(40px,12vw,90px);font:800 clamp(24px,7.4vw,46px)/1.1 var(--ff);color:#4b0f55;text-shadow:0 2px 0 rgba(255,255,255,.55);
+ background:linear-gradient(180deg,#fff7d8 0,#fadb6e 42%,#f0b73a 100%);clip-path:polygon(0 0,100% 0,95.5% 50%,100% 100%,0 100%,4.5% 50%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+html body .bhome .bh-prod-sub{display:inline-block;max-width:100%;padding:9px 26px;border-radius:999px;color:#fff;font:700 clamp(13.5px,3.9vw,24px)/1.3 var(--ff);text-wrap:balance;background:linear-gradient(180deg,#c3166f,#8d1260);box-shadow:0 8px 16px rgba(141,18,96,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+html body .bhome .bh-ps{position:relative;margin-top:22px}
+html body .bhome .bh-ps-track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 14px 28px;scroll-padding-inline:14px}
+html body .bhome .bh-ps-track::-webkit-scrollbar{display:none}
+html body .bhome .bh-pc,html body .bhome .bh-pc-sk{flex:0 0 78%;min-width:0;scroll-snap-align:start}
+html body .bhome .bh-pc-sk{height:420px;border-radius:30px;background:linear-gradient(100deg,#fbeedf 30%,#fff7ee 50%,#fbeedf 70%) 0 0/200% 100%;animation:bh-sh 1.3s linear infinite}
+@keyframes bh-sh{to{background-position:-200% 0}}
+html body .bhome .bh-pc{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px 12px 20px;border-radius:30px;text-align:center;background:linear-gradient(180deg,#fffbf4,#fdf0e2);border:1.5px solid #f0cf8e;box-shadow:0 0 0 3px rgba(255,236,190,.55),0 12px 26px rgba(190,120,60,.2);transition:transform .18s ease,box-shadow .18s ease}
+html body .bhome .bh-pc:hover{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(255,236,190,.7),0 16px 30px rgba(190,120,60,.28)}
+html body .bhome .bh-pc-t{display:flex;align-items:center;justify-content:center;min-height:calc(2.4em + 16px);margin:0;padding:8px 14px;border-radius:24px;color:#fff;font:800 clamp(17px,4.8vw,26px)/1.2 var(--ff);text-wrap:balance;background:linear-gradient(180deg,#a8186f,#7a1263);box-shadow:0 5px 10px rgba(122,18,99,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+html body .bhome .bh-pc-tl{color:inherit}
+html body .bhome .bh-pc-tl::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
+html body .bhome .bh-pc-img{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #f3e3cf}
+html body .bhome .bh-pc-img img{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+html body .bhome .bh-pc-img.is-tall img{object-fit:cover}
+html body .bhome .bh-pc-d{flex:1;padding:0 4px;font:700 clamp(15px,4.3vw,20px)/1.4 var(--ff);color:#2b1d3d}
+html body .bhome .bh-pc-dl{display:block}
+html body .bhome .bh-pc-p{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center;margin-top:4px;padding:6px 38px 8px;border-radius:999px;color:#fff;background:linear-gradient(180deg,#c3166f,#8e1260);box-shadow:0 8px 16px rgba(142,18,96,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+html body .bhome .bh-pc-p .l{font:700 clamp(12.5px,3.4vw,15px)/1.2 var(--ff);color:#ffe9a6}
+html body .bhome .bh-pc-p strong{font:800 clamp(24px,7vw,34px)/1.05 var(--ff);color:#ffd24a;text-shadow:0 1px 0 rgba(90,0,50,.35)}
+html body .bhome .bh-pc.is-out .bh-pc-p{background:linear-gradient(180deg,#b9a5b3,#9a8795)}
+html body .bhome .bh-pc.is-out .bh-pc-p strong{color:#fff}
+html body .bhome .bh-pk{position:absolute;top:50%;width:15px;height:28px;margin-top:-14px;color:#f2b81f;fill:none;stroke:currentColor;pointer-events:none}
+html body .bhome .bh-pk-r{right:-24px}
+html body .bhome .bh-pk-l{left:-24px;transform:scaleX(-1)}
+html body .bhome .bh-psb{display:none}
+html body .bhome .bh-ps-dots{margin-top:0}
+html body .bhome .bh-ps-note{margin:10px 14px;text-align:center;font:600 16px/1.5 var(--ff);color:var(--navy)}
+html body .bhome .bh-ps-note a{color:var(--rasp2);text-decoration:underline;text-underline-offset:3px}
+html body .bhome .bh-all-w{position:relative;display:flex;justify-content:center;margin-top:16px;padding:0 14px}
+html body .bhome .bh-all{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 42px;border-radius:999px;color:#fff;font:800 clamp(20px,5.6vw,32px)/1 var(--ff);background:linear-gradient(180deg,#c9176f,#8a115d);box-shadow:0 12px 22px rgba(138,17,93,.32),inset 0 2px 0 rgba(255,255,255,.28);transition:transform .15s ease}
+html body .bhome .bh-all:hover{transform:translateY(-1px)}
+html body .bhome .bh-all .bh-ic{width:1.3em;height:1.3em}
+html body .bhome .bh-all .bh-pk{width:17px;height:32px;margin-top:-16px}
+html body .bhome .bh-all .bh-pk-r{right:-28px}
+html body .bhome .bh-all .bh-pk-l{left:-28px}
+html body .bhome .bh-prod-books{position:absolute;left:8px;bottom:12px;width:clamp(72px,21vw,140px);height:auto;pointer-events:none;filter:drop-shadow(0 5px 7px rgba(138,61,112,.16))}
+html body .bhome .bh-prod-heartl{position:absolute;right:12px;bottom:18px;width:clamp(36px,10vw,66px);height:auto;pointer-events:none}
+html body .bhome .bh-prod-wave{position:absolute;left:50%;bottom:0;width:100vw;height:52px;transform:translateX(-50%);pointer-events:none}
+html body .bhome .bh-prod-bg{position:absolute;z-index:0;left:50%;top:0;width:100vw;height:clamp(240px,34vw,420px);transform:translateX(-50%);pointer-events:none}
+@media(min-width:640px){html body .bhome .bh-prod{padding:44px 0 110px}
+html body .bhome .bh-prod-head{gap:14px;padding-top:52px}
+html body .bhome .bh-ps{padding:0 56px}
+html body .bhome .bh-ps-track{gap:16px;padding:12px 4px 30px;scroll-padding-inline:4px}
+html body .bhome .bh-pc,html body .bhome .bh-pc-sk{flex-basis:calc((100% - 16px)/2)}
+html body .bhome .bh-psb{position:absolute;top:calc(50% - 38px);z-index:3;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.6px solid #e49ab9;color:var(--rasp);background:#fff;box-shadow:0 4px 10px rgba(214,128,170,.28);transition:opacity .15s ease}
+html body .bhome .bh-psb .bh-ic{width:22px;height:22px;stroke-width:2.4}
+html body .bhome .bh-psb[disabled]{opacity:.38;cursor:default}
+html body .bhome .bh-ps-prev{right:4px}
+html body .bhome .bh-ps-next{left:4px}
+html body .bhome .bh-all-w{margin-top:22px}}
+@media(min-width:1000px){html body .bhome .bh-prod{padding:56px 24px 130px}
+html body .bhome .bh-ps{padding:0 62px}
+html body .bhome .bh-pc,html body .bhome .bh-pc-sk{flex-basis:calc((100% - 32px)/3)}
+html body .bhome .bh-pc{padding:14px 14px 24px;gap:12px}
+html body .bhome .bh-all{min-height:72px;padding:0 56px}}
+@media(prefers-reduced-motion:reduce){html body .bhome .bh-pc,html body .bhome .bh-all{transition:none}
+html body .bhome .bh-pc:hover,html body .bhome .bh-all:hover{transform:none}
+html body .bhome .bh-pc-sk{animation:none}}
 html body{background:#fdeaf1}html body main.bhome-main{margin-top:-100px!important;padding:0!important}@media(min-width:1024px){html body main.bhome-main{margin-top:-124px!important}}@media(max-width:700px){html.gh-cart-on body main.bhome-main{margin-top:-134px!important}}html body main.bhome-main>*{margin-block:0!important}@media(prefers-reduced-motion:no-preference){html:has(.bhome){scroll-behavior:smooth}}
 </style>
 <div class="bhome" id="bhome" dir="rtl" lang="he">
@@ -213,6 +279,7 @@ html body{background:#fdeaf1}html body main.bhome-main{margin-top:-100px!importa
 <symbol id="bh-i-quote" viewBox="0 0 32 28"><path d="M13 0 9 2C3.500 5 0 10 0 17v11h13V15H7c.2-3.600 2.200-6.200 5.600-8L13 0Zm19 0-4 2c-5.500 3-9 8-9 15v11h13V15h-6c.2-3.600 2.200-6.200 5.600-8L32 0Z"/></symbol>
 <symbol id="bh-i-plane" viewBox="0 0 48 48"><path d="m44 4-40 15 14 5 5 15L44 4Z"/><path d="M18 24 44 4M23 39l-1-13"/></symbol>
 <symbol id="bh-i-wa" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+<symbol id="bh-i-spark2" viewBox="0 0 16 30"><g fill="none" stroke-linecap="round" stroke-width="3"><path d="M2 4 13 10"/><path d="M2 15h12"/><path d="M2 26 13 20"/></g></symbol>
 <symbol id="bh-i-orn" viewBox="0 0 28 26"><g stroke-linecap="round" stroke-width="3" fill="none"><path d="M5 5.500 20 2.500"/><path d="M3 13.500 25 9.500"/><path d="M6 22 20 19.500"/></g></symbol>
 </defs></svg>
 <section class="bh-hero" id="top" aria-labelledby="bh-h1">
@@ -253,6 +320,27 @@ html body{background:#fdeaf1}html body main.bhome-main{margin-top:-100px!importa
 <a class="bh-card bh-c3" href="https://wa.me/972535264180?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%91%D7%A8%D7%9B%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%94%D7%94%D7%9B%D7%A0%D7%94%20%D7%94%D7%9E%D7%99%D7%98%D7%91%D7%99%D7%AA%20%D7%9C%D7%9B%D7%99%D7%AA%D7%94%20%D7%90%D7%B3." target="_blank" rel="noopener"><svg class="bh-ic bh-cic" aria-hidden="true"><use href="#bh-i-pencil"/></svg><h3>הכנה מיטבית לכיתה א׳</h3><p>תוכנית מקיפה לפיתוח ביטחון, עצמאות ומיומנויות למידה</p><span class="bh-go" aria-hidden="true"><svg class="bh-ic"><use href="#bh-i-arrow"/></svg></span></a>
 <a class="bh-card bh-c4" href="https://wa.me/972535264180?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%91%D7%A8%D7%9B%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9C%D7%99%D7%95%D7%95%D7%99%20%D7%94%D7%95%D7%A8%D7%99%D7%9D%20%D7%91%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%20%D7%94%D7%94%D7%9B%D7%A0%D7%94%20%D7%9C%D7%9B%D7%99%D7%AA%D7%94%20%D7%90%D7%B3." target="_blank" rel="noopener"><svg class="bh-ic bh-cic" aria-hidden="true"><use href="#bh-i-family"/></svg><h3>ליווי הורים</h3><p>הכוונה וכלים מעשיים לתמיכה בילד בתקופת ההכנה</p><span class="bh-go" aria-hidden="true"><svg class="bh-ic"><use href="#bh-i-arrow"/></svg></span></a>
 </div></section>
+<section class="bh-prod" id="products" aria-labelledby="bh-h-prod">
+<svg class="bh-prod-bg" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 150C120 120 250 190 430 235 300 258 140 255 0 218Z" fill="#f8c9df" opacity=".5"/><path d="M1200 80C1120 105 1060 170 950 218 1060 220 1140 195 1200 150Z" fill="#f8c9df" opacity=".55"/><path d="M1200 190C1120 215 1040 250 930 264 1050 290 1140 266 1200 234Z" fill="#a9ebe3" opacity=".65"/></svg>
+<div class="bh-prod-head">
+<svg class="bh-pd-book" viewBox="0 0 120 96" aria-hidden="true" focusable="false"><g fill="none" stroke="#f0b400" stroke-width="3.400" stroke-linecap="round"><path d="M30 12 36 22M60 6v14M90 12 84 22"/></g><path d="M60 34 12 24l6 44 42 10Z" fill="#fff7fa" stroke="#b3166f" stroke-width="3.400" stroke-linejoin="round"/><path d="M60 34l48-10-6 44-42 10Z" fill="#fff1f7" stroke="#b3166f" stroke-width="3.400" stroke-linejoin="round"/><path d="M60 78 18 68l-4 8 46 10 46-10-4-8Z" fill="#fde6c8" stroke="#b3166f" stroke-width="2.600" stroke-linejoin="round"/><g stroke="#f08fbe" stroke-width="3.200" stroke-linecap="round" fill="none"><path d="M22 34l30 8M24 46l28 7M26 58l24 6M98 34 68 42M96 46l-28 7M94 58l-24 6"/></g></svg>
+<svg class="bh-pd-heart" viewBox="0 0 74 70" aria-hidden="true" focusable="false"><path d="M32 60C12 46 6 38 6 29 6 20 12 15 20 15c5 0 9 3 12 9 3-6 7-9 12-9 8 0 14 5 14 14 0 9-6 17-26 31Z" fill="none" stroke="#f0b400" stroke-width="4.200" stroke-linejoin="round"/><path d="M48 12 54 3M58 19l11-5M60 29l10 1" stroke="#f0b400" stroke-width="3.400" stroke-linecap="round" fill="none"/></svg>
+<div class="bh-rib-w"><h2 class="bh-rib" id="bh-h-prod">המוצרים של ברכה</h2></div>
+<p class="bh-prod-sub">משחקי למידה, ערכות ומוצרים חינוכיים</p>
+</div>
+<div class="bh-ps" role="region" aria-roledescription="קרוסלה" aria-label="מוצרי החנות">
+<button type="button" class="bh-psb bh-ps-prev" aria-label="המוצרים הקודמים"><svg class="bh-ic" aria-hidden="true"><use href="#bh-i-chev-r"/></svg></button>
+<div class="bh-ps-track" role="group" tabindex="0" aria-busy="true" aria-label="המוצרים, החליקו או השתמשו בחצים"><div class="bh-pc-sk" aria-hidden="true"></div><div class="bh-pc-sk" aria-hidden="true"></div><div class="bh-pc-sk" aria-hidden="true"></div></div>
+<button type="button" class="bh-psb bh-ps-next" aria-label="המוצרים הבאים"><svg class="bh-ic" aria-hidden="true"><use href="#bh-i-chev-l"/></svg></button>
+</div>
+<div class="bh-dots bh-ps-dots" role="group" aria-label="בחירת עמוד מוצרים"></div>
+<p class="bh-ps-live sr-only" role="status" aria-live="polite"></p>
+<noscript><p class="bh-ps-note">כדי לראות את המוצרים כאן צריך להפעיל JavaScript. אפשר לעבור לחנות: <a href="/shop/"><u>לכל המוצרים</u></a>.</p></noscript>
+<div class="bh-all-w"><a class="bh-all" href="/shop/"><svg class="bh-pk bh-pk-r" aria-hidden="true"><use href="#bh-i-spark2"/></svg><svg class="bh-ic" aria-hidden="true"><use href="#bh-i-cart"/></svg><span>לכל המוצרים</span><svg class="bh-pk bh-pk-l" aria-hidden="true"><use href="#bh-i-spark2"/></svg></a></div>
+<svg class="bh-prod-books" viewBox="0 62 240 92" aria-hidden="true" focusable="false"><ellipse cx="120" cy="148" rx="104" ry="6" fill="#8a3d70" opacity=".16"/><rect x="8" y="104" width="220" height="38" rx="8" fill="url(#bhg-teal)"/><rect x="62" y="110" width="162" height="26" rx="4" fill="#fff8ea"/><path d="M68 117H220M68 123H220M68 129H220" stroke="#e8d9bd" stroke-width="1.400" fill="none"/><path d="M26 108v30M34 108v30" stroke="#f6dc86" stroke-width="2.400" fill="none"/><rect x="22" y="68" width="196" height="38" rx="8" fill="url(#bhg-rose)"/><rect x="22" y="68" width="196" height="8" rx="4" fill="#f5b81f"/><rect x="72" y="79" width="142" height="22" rx="4" fill="#fff8ea"/><path d="M78 85H210M78 91H210M78 97H210" stroke="#e8d9bd" stroke-width="1.400" fill="none"/></svg>
+<svg class="bh-prod-heartl" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M30 52C12 40 6 32 6 24 6 16 12 11 19 11c5 0 9 3 11 8 2-5 6-8 11-8 7 0 13 5 13 13 0 8-6 16-24 28Z" fill="none" stroke="#f0b400" stroke-width="3.800" stroke-linejoin="round"/></svg>
+<svg class="bh-prod-wave" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 38C140 14 280 56 440 34S740 10 880 36 950 50 972 40" fill="none" stroke="url(#bhg-gold)" stroke-width="3.400" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+</section>
 <section class="bh-rev" id="reviews" aria-labelledby="bh-h-rev">
 <h2 class="bh-h2 bh-center" id="bh-h-rev"><svg class="bh-orn" aria-hidden="true"><use href="#bh-i-orn"/></svg>מה אומרים עליי?</h2>
 <div class="bh-slider" role="region" aria-roledescription="קרוסלה" aria-label="המלצות של הורים">
@@ -406,6 +494,179 @@ html body{background:#fdeaf1}html body main.bhome-main{margin-top:-100px!importa
       var a = document.getElementById('about');
       if (a) a.scrollIntoView({ behavior: behavior, block: 'start' });
     });
+  }
+
+  /* ---- products slider: the cards are built from the WooCommerce Store API (public, read-only); the slider is native scroll-snap with arrows, page dots and the keyboard.
+     Pages = what is visible at once (1 card on a phone, 2, 3), so there are 7, 4 or 3 dots for 7 products. Loaded when the section is near the screen. ---- */
+  var ps = root.querySelector('.bh-ps');
+  if (ps) {
+    var ptrack = ps.querySelector('.bh-ps-track');
+    var pdots = root.querySelector('.bh-ps-dots');
+    var pprev = ps.querySelector('.bh-ps-prev');
+    var pnext = ps.querySelector('.bh-ps-next');
+    var plive = root.querySelector('.bh-ps-live');
+    var PORDER = ['alphabet-poster', 'letter-stories', 'small-letter-cards', 'vowels-kit', 'alphabet-puzzle', 'memory-cards', 'letter-wheels'];
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    var pstarted = false, pticking = false, ppages = 0, pnow = 0;
+    var pmk = function (tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+    var pico = function (id, cls) {
+      var s = document.createElementNS(SVGNS, 'svg');
+      s.setAttribute('class', cls);
+      s.setAttribute('aria-hidden', 'true');
+      var u = document.createElementNS(SVGNS, 'use');
+      u.setAttribute('href', '#bh-i-' + id);
+      s.appendChild(u);
+      return s;
+    };
+    var pplain = function (html) {
+      return (new DOMParser().parseFromString(html || '', 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+    var pmoney = function (p) {
+      var minor = Number(p.prices.currency_minor_unit) || 0;
+      var n = Number(p.prices.price) / Math.pow(10, minor);
+      return n.toLocaleString('he-IL', { maximumFractionDigits: 2 }) + ' ₪';
+    };
+    var pcard = function (p, i) {
+      var name = pplain(p.name);
+      var out = p.is_in_stock === false;
+      var c = pmk('article', 'bh-pc' + (out ? ' is-out' : ''));
+      var t = pmk('h3', 'bh-pc-t');
+      var a = pmk('a', 'bh-pc-tl', name);
+      a.href = p.permalink;
+      t.appendChild(a);
+      c.appendChild(t);
+      var im = p.images ? p.images[0] : null;
+      if (im) {
+        var box = pmk('div', 'bh-pc-img');
+        var img = document.createElement('img');
+        img.src = im.src;
+        if (im.srcset) { img.srcset = im.srcset; img.sizes = '(min-width: 1000px) 340px, (min-width: 640px) 44vw, 76vw'; }
+        img.alt = '';
+        img.width = 400;
+        img.height = 300;
+        img.decoding = 'async';
+        if (i > 2) img.loading = 'lazy';
+        var tall = function () { if (img.naturalHeight > 0) { if (img.naturalWidth / img.naturalHeight > 0) { if (img.naturalWidth / img.naturalHeight - 1.15 > 0) return; box.classList.add('is-tall'); } } };
+        img.addEventListener('load', tall);
+        if (img.complete) tall();
+        box.appendChild(img);
+        c.appendChild(box);
+      }
+      var parts = pplain(p.short_description).split('|').map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 0; });
+      var d = pmk('p', 'bh-pc-d');
+      parts.forEach(function (x) { d.appendChild(pmk('span', 'bh-pc-dl', x)); });
+      c.appendChild(d);
+      var pr = pmk('p', 'bh-pc-p');
+      pr.appendChild(pmk('span', 'l', out ? 'אזל מהמלאי' : 'מחיר השקה'));
+      var s = pmk('strong');
+      var bdi = pmk('bdi', '', pmoney(p));
+      bdi.dir = 'rtl';
+      s.appendChild(bdi);
+      if (!out) pr.appendChild(s);
+      if (!out) { pr.appendChild(pico('spark2', 'bh-pk bh-pk-r')); pr.appendChild(pico('spark2', 'bh-pk bh-pk-l')); }
+      c.appendChild(pr);
+      return c;
+    };
+    var pmetrics = function () {
+      var first = ptrack.querySelector('.bh-pc');
+      if (!first) return null;
+      var gap = parseFloat(getComputedStyle(ptrack).columnGap) || 0;
+      var step = first.getBoundingClientRect().width + gap;
+      var per = Math.max(1, Math.floor((ptrack.clientWidth + gap) / step + 0.02));
+      var max = Math.max(0, ptrack.scrollWidth - ptrack.clientWidth);
+      var pageStep = per * step;
+      return { max: max, pageStep: pageStep, pages: max > 3 ? Math.ceil(max / pageStep - 0.02) + 1 : 1 };
+    };
+    var pcurrent = function (m) {
+      var pos = Math.abs(ptrack.scrollLeft);
+      if (pos > m.max - 3) return m.pages - 1;
+      return Math.min(m.pages - 1, Math.round(pos / m.pageStep));
+    };
+    var pshow = function (k, announce) {
+      pnow = k;
+      [].forEach.call(pdots.children, function (d, j) { d.setAttribute('aria-current', j === k ? 'true' : 'false'); });
+      if (pprev) pprev.disabled = k === 0;
+      if (pnext) pnext.disabled = k === ppages - 1;
+      if (announce) { if (plive) plive.textContent = 'עמוד ' + (k + 1) + ' מתוך ' + ppages; }
+    };
+    var pgo = function (i) {
+      var m = pmetrics();
+      if (!m) return;
+      var k = Math.max(0, Math.min(m.pages - 1, i));
+      ptrack.scrollTo({ left: -Math.min(m.max, k * m.pageStep), behavior: behavior });
+      pshow(k, true);
+    };
+    var pdotsFor = function (n) {
+      pdots.textContent = '';
+      ppages = n;
+      for (var i = 0; i !== n; i++) {
+        var b = pmk('button', 'bh-dot');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'עמוד ' + (i + 1) + ' מתוך ' + n);
+        b.setAttribute('aria-current', 'false');
+        b.addEventListener('click', (function (k) { return function () { pgo(k); }; })(i));
+        pdots.appendChild(b);
+      }
+      pdots.hidden = n === 1;
+    };
+    var psync = function () {
+      var m = pmetrics();
+      if (!m) return;
+      if (m.pages !== ppages) pdotsFor(m.pages);
+      pshow(pcurrent(m), false);
+    };
+    var pqueue = function () {
+      if (pticking) return;
+      pticking = true;
+      requestAnimationFrame(function () { pticking = false; psync(); });
+    };
+    var prender = function (list) {
+      var items = list.map(function (p, i) { var k = PORDER.indexOf(p.slug); return { p: p, k: (k === -1 ? 100 : k) * 1000 + i }; });
+      items.sort(function (x, y) { return x.k - y.k; });
+      ptrack.textContent = '';
+      items.forEach(function (it, i) { ptrack.appendChild(pcard(it.p, i)); });
+      ptrack.setAttribute('aria-busy', 'false');
+      ptrack.scrollLeft = 0;
+      psync();
+    };
+    var pfail = function () {
+      ptrack.textContent = '';
+      ptrack.setAttribute('aria-busy', 'false');
+      var n = pmk('p', 'bh-ps-note');
+      n.appendChild(document.createTextNode('לא הצלחנו לטעון את המוצרים כאן. '));
+      var a = pmk('a', '', 'לכל המוצרים');
+      a.href = '/shop/';
+      n.appendChild(a);
+      ptrack.appendChild(n);
+      pdots.hidden = true;
+    };
+    var pstart = function () {
+      if (pstarted) return;
+      pstarted = true;
+      fetch('/wp-json/wc/store/v1/products?per_page=100', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (list) { if (list.length > 0) prender(list); else pfail(); })
+        .catch(pfail);
+    };
+    if (pprev) pprev.addEventListener('click', function () { pgo(pnow - 1); });
+    if (pnext) pnext.addEventListener('click', function () { pgo(pnow + 1); });
+    ptrack.addEventListener('scroll', pqueue, { passive: true });
+    window.addEventListener('resize', pqueue);
+    ptrack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pgo(pnow + 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); pgo(pnow - 1); }
+    });
+    if ('IntersectionObserver' in window) {
+      var pio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { pio.disconnect(); pstart(); } });
+      }, { rootMargin: '700px 0px' });
+      pio.observe(ps);
+    } else { pstart(); }
   }
 })();
 
